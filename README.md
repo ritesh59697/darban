@@ -19,16 +19,16 @@ _TBD — filled in with the outside user and the job done for them, with their t
 | What | Link |
 | --- | --- |
 | Agent wallet (Altana, EIP-7702) | [`0x9F3E…AB44`](https://celoscan.io/address/0x9F3E7884eCC3FE2a27AC75d7dcD2940af31DAB44) · [Keystore explorer](https://explorer.altana.network) |
-| ERC-8004 identity | _agentId TBD_ ([8004scan](https://8004scan.io)) |
+| ERC-8004 identity | agentId **10249** · [registration tx](https://celoscan.io/tx/0xfa5d7fa65a3758dc74b045844ad95eee5970d2cad9b1780945eb7f4c0967651a) |
 | Self Agent ID | agent A _TBD_, agent B _TBD_ (same person) — `GET https://agent-api.self.xyz/api/agent/info/42220/<agentId>` |
-| Session grant (cap + allowlist + expiry) | _tx TBD_ |
+| Session grant (cap + allowlist + expiry) | [tx](https://celoscan.io/tx/0xe3ce56d05720bcb9a38d24aab60816ce30a0108a4ba0feb7d0ad70a22e9cb211) |
 | x402 payment via Celo facilitator | _tx TBD_ |
 | Payee paid after the check | _tx TBD_ |
 | Off-allowlist call refused | _TBD_ |
 | Revoke, then the agent is stopped | _tx TBD_ |
 | Gate PayTo | [`0x0714…DcB7`](https://celoscan.io/address/0x0714e53EC8680C61A6c06f77aD7877320743DcB7) |
 
-Every transaction the agent sends carries the ERC-8021 attribution tag (`altana,darban,celo_…`). The tag is set once on the Altana client ([`src/agent/altana.ts`](src/agent/altana.ts)). At startup the app checks that the issued code matches this repository and refuses to run if it doesn't ([`src/config.ts`](src/config.ts)). x402 settlements cannot carry tags yet, so the Gate's PayTo address is registered with Loops House instead.
+Every call the agent sends through `execute` carries the ERC-8021 attribution tag (`altana,darban,celo_…`). The tag is set once on the Altana client ([`src/agent/altana.ts`](src/agent/altana.ts)). The issued code comes from `.env` and is format-checked at startup ([`src/config.ts`](src/config.ts)); `npm run tag:verify -- <hash>` reads it back from any mainnet tx. The owner's admin transactions (session grant, KeyStore and ERC-8004 registration, revoke) are built by the Altana SDK without a tag. x402 settlements cannot carry tags yet, so the Gate's PayTo address is registered with Loops House instead.
 
 ## How it works
 
