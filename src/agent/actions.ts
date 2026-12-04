@@ -83,6 +83,17 @@ export async function pay(to: string, usd: string, o: { as?: "A" | "B" } = {}) {
   return { paid: res.status === "CONFIRMED", amount: `${usd} ${asset.symbol}`, payee, status: res.status, statusCode: res.statusCode, tx: explorer(res.transactionHash), check: r };
 }
 
+/** A plain transfer from the session, no door check. Used to prove the tag on an execute tx. */
+export async function send(to: string, usd: string) {
+  const payee = getAddress(to);
+  const res = await client.execute({
+    session: requireSession(),
+    calls: [{ to: token, data: encodeFunctionData({ abi: erc20Abi, functionName: "transfer", args: [payee, usdToUnits(usd, asset.decimals)] }) }],
+    feeToken: token,
+  });
+  return { sent: res.status === "CONFIRMED", amount: `${usd} ${asset.symbol}`, payee, status: res.status, statusCode: res.statusCode, hash: res.transactionHash, tx: explorer(res.transactionHash) };
+}
+
 /** Tries a call outside the allowlist. The account must refuse it. */
 export async function offlist() {
   const sup = (await (await fetch(`${env("X402_FACILITATOR_URL")}/supported`)).json()) as { kinds: { extra?: { supportedAssets?: { asset: string; symbol: string }[] } }[] };

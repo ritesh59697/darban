@@ -22,6 +22,7 @@ _TBD — filled in with the outside user and the job done for them, with their t
 | ERC-8004 identity | agentId **10249** · [registration tx](https://celoscan.io/tx/0xfa5d7fa65a3758dc74b045844ad95eee5970d2cad9b1780945eb7f4c0967651a) |
 | Self Agent ID | agent A _TBD_, agent B _TBD_ (same person) — `GET https://agent-api.self.xyz/api/agent/info/42220/<agentId>` |
 | Session grant (cap + allowlist + expiry) | [tx](https://celoscan.io/tx/0xe3ce56d05720bcb9a38d24aab60816ce30a0108a4ba0feb7d0ad70a22e9cb211) |
+| First tagged agent tx (verified with `verifyTx`) | [0x5f3403b1…](https://celoscan.io/tx/0x5f3403b1fe046c7c88c0bd99fdf17ee80261932a6b5d58bc62af472fe0398408) |
 | x402 payment via Celo facilitator | _tx TBD_ |
 | Payee paid after the check | _tx TBD_ |
 | Off-allowlist call refused | _TBD_ |

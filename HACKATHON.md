@@ -55,6 +55,7 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
 - [ ] User: x402 key, faucets to `0x9F3E7884eCC3FE2a27AC75d7dcD2940af31DAB44`, Self scans
 - [x] Gate + agent + console built (Dec 4); Gate 401s unsigned agents locally; check verified against a real mainnet Self agent (#231)
 - [x] Funded Dec 4 (25 CELO, 1.1 USD₮). Session grant tx 0xe3ce56d0… and ERC-8004 agentId 10249 (tx 0xfa5d7fa6…)
-- [ ] Mainnet: first tagged `execute` tx verified, x402 payment, revoke
+- [x] First tagged execute tx: 0.01 USD₮ to PayTo, 0x5f3403b1fe046c7c88c0bd99fdf17ee80261932a6b5d58bc62af472fe0398408 — Celo `verifyTx` reads altana,darban,celo_8601b1d6feb2, sender = agent wallet (Dec 4)
+- [ ] Mainnet: x402 payment, pay job, offlist, revoke
 - [ ] Outside user job
 - [ ] README, demo script, X post, submit
