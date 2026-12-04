@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "tag:check": "tsx scripts/check-tag.ts",
     "tag:verify": "tsx scripts/verify-tx.ts",
-    "build:web": "esbuild src/web/try.ts --bundle --format=esm --platform=browser --target=es2022 --minify --outfile=src/web/dist/try.js"
+    "build:web": "esbuild src/web/try.ts --bundle --format=esm --platform=browser --target=es2022 --minify --outfile=src/web/dist/try.js",
+    "agent:uri": "tsx scripts/set-agent-uri.ts"
   },
   "engines": {
     "node": ">=22"

@@ -68,6 +68,6 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
 - [ ] Register PayTo 0x0714…DcB7 with Loops House (playground) if not yet
 - [x] Outside-user flow built Dec 4: /try (passkey Altana wallet in browser, browser-held session key, browser payee check, tagged payout, revoke from chain, send-back) + /guide (docs/USER-GUIDE.md). Tested without funds: page boots, payee check (verified/unverified), onchain key list, grant quote (needs ≈20.9 CELO one-time), tag read-back, no-session error, 375px no overflow. NOT tested: browser passkey creation, a funded grant/pay/revoke from a passkey wallet (needs a real user's funds; we must not fund it).
 - [x] Hosted Dec 4 on Render (blueprint `darban`, service darban-gate, free plan, sleeps when idle): https://darban-gate.onrender.com — /, /try, /guide, /api/config all 200; unsigned /check → 401; /try boots and runs the payee check live. GATE_PUBLIC_URL set there.
-- [ ] ERC-8004 agent 10249 was registered with endpoint http://localhost:8787 (GATE_PUBLIC_URL at grant time); update its URI once hosted
+- [x] ERC-8004 agent 10249 endpoint updated to https://darban-gate.onrender.com (tx 0xa2ef7c8800f6062ba0cbb13476dd8f3944a6e704fe41fa5af3cc3edbae239bf1, Dec 4; `npm run agent:uri -- 10249`)
 - [ ] Outside user job (guide: /guide; consent line in section 8)
 - [ ] README, demo script, X post, submit
