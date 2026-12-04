@@ -14,6 +14,19 @@ Darban sells that check per request over **x402 on Celo**, and only to agents wi
 
 _TBD — filled in with the outside user and the job done for them, with their transaction links._
 
+## Try it yourself (outside users)
+
+`/try` on the Gate lets anyone run one real job from **their own** wallet, with their own funds. The guide is at `/guide` ([source](docs/USER-GUIDE.md)).
+
+- **Wallet:** an Altana passkey wallet created in the browser. The admin key never leaves the user's device.
+- **Agent key:** generated in the tab. The user grants it a cap, a USD₮-only allowlist and an expiry.
+- **The job:** the agent checks the payee (Self Agent ID and ERC-8004, read from public sources in the browser) and pays only if the payee passes.
+- **Revoke:** the user revokes from any browser, because the page reads the account's keys from the chain.
+- **Tags:** the payout and the send-back are `execute` calls, so they carry `altana,darban,celo_…` with the user's wallet as `sender`.
+- **Untagged by the SDK:** grant and revoke are admin calls, which the SDK does not tag.
+- **Signers versus gas:** the user signs everything (passkey for admin actions, the session key for the agent), while Altana's relay submits the transactions and charges its fee in USD₮.
+- **Code:** [`src/web/try.ts`](src/web/try.ts) and [`src/web/try.html`](src/web/try.html).
+
 ## What is live on Celo mainnet
 
 | What | Link |

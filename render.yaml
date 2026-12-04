@@ -4,7 +4,7 @@ services:
     name: darban-gate
     runtime: node
     plan: free
-    buildCommand: npm ci
+    buildCommand: npm ci && npm run build:web
     startCommand: npx tsx src/gate/server.ts
     envVars:
       - key: ATTRIBUTION_CODE
@@ -33,3 +33,11 @@ services:
         value: mainnet
       - key: SELF_API_URL
         value: https://agent-api.self.xyz
+      - key: SESSION_PERIOD
+        value: day
+      - key: TRY_CAP_USD
+        value: "1.00"
+      - key: TRY_TTL_HOURS
+        value: "24"
+      - key: PASSKEY_NAME
+        value: Darban

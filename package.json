@@ -11,7 +11,8 @@
     "agent": "tsx src/agent/cli.ts",
     "typecheck": "tsc --noEmit",
     "tag:check": "tsx scripts/check-tag.ts",
-    "tag:verify": "tsx scripts/verify-tx.ts"
+    "tag:verify": "tsx scripts/verify-tx.ts",
+    "build:web": "esbuild src/web/try.ts --bundle --format=esm --platform=browser --target=es2022 --minify --outfile=src/web/dist/try.js"
   },
   "engines": {
     "node": ">=22"
@@ -26,11 +27,13 @@
     "@x402/fetch": "^2.33.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "marked": "^18.4.0",
     "viem": "^2.58.10"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

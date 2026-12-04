@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Darban · Guide</title>
+<link rel="stylesheet" href="/ui/tokens.css" />
+<style>
+  nav.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--ground) 82%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  nav.top .wrap { display: flex; align-items: center; gap: var(--s4); height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 500 20px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
+  .logo svg { color: var(--accent); }
+  nav.top .go { margin-left: auto; }
+  article { max-width: 720px; margin: 0 auto; padding: var(--s6) var(--gutter) var(--s9); }
+  article h1 { font: 500 clamp(32px, 4.4vw, 46px)/1.05 var(--display); letter-spacing: -.03em; margin: 0 0 var(--s4); }
+  article h2 { font: 500 24px/1.2 var(--display); letter-spacing: -.02em; margin: var(--s7) 0 var(--s3); }
+  article h3 { font: 500 19px/1.2 var(--display); margin: var(--s6) 0 var(--s3); }
+  article p, article li { font-size: 16px; }
+  article li { margin: 6px 0; }
+  article code { font: 13px var(--mono); background: var(--sunk); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+  article img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--r-panel); box-shadow: var(--shadow-card); margin: var(--s4) 0; }
+  article hr { border: 0; border-top: 1px solid var(--rule); margin: var(--s6) 0; }
+  article blockquote { margin: var(--s4) 0; padding: var(--s3) var(--s4); background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--r-inner); }
+  article blockquote p { margin: 0; }
+  article table { width: 100%; border-collapse: collapse; font-size: 14px; margin: var(--s3) 0; display: block; overflow-x: auto; }
+  article th, article td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  article th { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a7 7 0 0 1 14 0v16"/><path d="M3 21h18"/><path d="M12 13v3"/></svg>Darban</a>
+  <a class="btn small go" href="/try">Open Darban</a>
+</div></nav>
+<article>{{body}}</article>
+</body>
+</html>

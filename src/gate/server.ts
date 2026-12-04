@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { checkCounterparty } from "../check.js";
 import { record, entries } from "../ledger.js";
 import { renderDashboard } from "./dashboard.js";
+import { renderGuide } from "../web/guide.js";
 
 const { network, asset } = await facilitatorAsset();
 const price = usdToUnits(env("PRICE_USD"), asset.decimals);
@@ -106,6 +107,23 @@ app.get("/check/:address", async (req, res) => {
 app.use("/ui", express.static(fileURLToPath(new URL("../ui", import.meta.url))));
 app.get("/api/meta", async (_req, res) => res.json({ chainId: env("CHAIN_ID"), block: (await publicClient().getBlockNumber()).toString() }));
 app.get("/api/ledger", (_req, res) => res.json(entries(200)));
+// Outside-user flow: a public page where anyone runs one job from their own passkey wallet (src/web/try.ts).
+// It reads config from here and talks to Celo, Altana and Self directly; this server never sees their keys.
+const web = (f: string) => fileURLToPath(new URL(`../web/${f}`, import.meta.url));
+app.use("/web", express.static(web("dist")));
+app.get("/api/config", (_req, res) => {
+  const c = chain();
+  res.json({
+    chainId: c.id, chainName: c.name, rpcUrl: env("RPC_URL"), explorer: c.blockExplorers!.default.url,
+    selfApiUrl: env("SELF_API_URL"), appCodes,
+    token: { address: getAddress(asset.asset), symbol: asset.symbol, decimals: asset.decimals },
+    native: { symbol: c.nativeCurrency.symbol, decimals: c.nativeCurrency.decimals },
+    capDefaultUsd: env("TRY_CAP_USD"), period: env("SESSION_PERIOD"), ttlHours: num("TRY_TTL_HOURS"), rpName: env("PASSKEY_NAME"),
+  });
+});
+app.get("/try", (_req, res) => res.sendFile(web("try.html")));
+app.use("/docs/img", express.static(fileURLToPath(new URL("../../docs/img", import.meta.url))));
+app.get("/guide", (req, res) => res.type("html").send(renderGuide(env("GATE_PUBLIC_URL", { optional: true }) || `${req.protocol}://${req.get("host")}`)));
 app.get("/", (_req, res) => res.type("html").send(renderDashboard({ payTo, asset: asset.symbol, priceUsd: env("PRICE_USD"), perHumanDaily, chainId: env("CHAIN_ID"), explorer: chain().blockExplorers!.default.url })));
 
 app.listen(Number(process.env.PORT ?? num("GATE_PORT")), () => console.log(`Darban Gate on :${env("GATE_PORT")} · ${env("PRICE_USD")} USD in ${asset.symbol} per check · payTo ${payTo}`));

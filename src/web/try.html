@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Darban · Try it</title>
+<link rel="stylesheet" href="/ui/tokens.css" />
+<style>
+  nav.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--ground) 82%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  nav.top .wrap { display: flex; align-items: center; gap: var(--s4); height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 500 20px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
+  .logo svg { color: var(--accent); }
+  nav.top .links { margin-left: auto; display: flex; gap: var(--s4); font-size: 14px; }
+  nav.top .links a { color: var(--muted); text-decoration: none; }
+  main { padding: var(--s6) 0 var(--s9); }
+  .wrap.narrow { max-width: 760px; }
+  h1 { font: 500 clamp(34px, 4.4vw, 50px)/1.02 var(--display); letter-spacing: -0.03em; margin: 0 0 var(--s3); }
+  .sub { color: var(--muted); margin: 0 0 var(--s6); max-width: 60ch; }
+  .step { padding: var(--s5); margin-bottom: var(--s4); }
+  .step.locked { opacity: .5; }
+  .step .head { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s3); }
+  .num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--sunk); font: 500 13px var(--mono); }
+  .step.done .num { background: var(--ok); color: var(--panel); }
+  .step h2 { font: 500 21px/1.2 var(--display); letter-spacing: -.02em; margin: 0; flex: 1; }
+  .step p { margin: 0 0 var(--s3); color: var(--muted); font-size: 15px; }
+  .kv { display: grid; grid-template-columns: 150px 1fr; margin: var(--s3) 0; }
+  .kv dt, .kv dd { padding: 10px 0; border-bottom: 1px solid var(--rule); margin: 0; font-size: 14px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { font: 13px/1.5 var(--mono); text-align: right; overflow-wrap: anywhere; }
+  .kv dt:last-of-type, .kv dd:last-of-type { border-bottom: 0; }
+  .field { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
+  .field label { width: 100%; font-size: 13px; color: var(--muted); }
+  input[type=text] { height: 44px; flex: 1 1 260px; min-width: 0; padding: 0 14px; border: 1px solid var(--rule); border-radius: var(--r-pill); background: var(--ground); color: var(--text); font: 13px var(--mono); }
+  input.amt { flex: 0 0 120px; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+  .note { margin-top: var(--s3); border-radius: var(--r-inner); background: var(--sunk); padding: var(--s3) var(--s4); font-size: 14px; display: grid; gap: 6px; overflow-wrap: anywhere; }
+  .note.bad { background: var(--bad-bg); color: var(--bad); }
+  .note.ok { background: var(--ok-bg); }
+  .note a { font-family: var(--mono); font-size: 13px; }
+  .copy { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+  .copy code { font: 13px var(--mono); background: var(--sunk); padding: 8px 12px; border-radius: var(--r-inner); overflow-wrap: anywhere; }
+  .meaning { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin: var(--s3) 0; }
+  .meaning div { border: 1px solid var(--rule); border-radius: var(--r-inner); padding: var(--s3); font-size: 13px; color: var(--muted); }
+  .meaning b { display: block; color: var(--text); font: 500 14px var(--sans); margin-bottom: 4px; }
+  @media (max-width: 640px) { .kv { grid-template-columns: 1fr; } .kv dt { border-bottom: 0; padding-bottom: 0; } .kv dd { text-align: left; padding-top: 2px; } .meaning { grid-template-columns: 1fr; } nav.top .links a.hide-sm { display: none; } }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a7 7 0 0 1 14 0v16"/><path d="M3 21h18"/><path d="M12 13v3"/></svg>Darban</a>
+  <div class="links"><a href="/guide">Guide</a><a class="hide-sm" href="/">How it works</a></div>
+</div></nav>
+<main><div class="wrap narrow">
+  <span class="label">Try it on Celo mainnet · about 10 minutes</span>
+  <h1>Give an agent a capped key. Watch it check, then pay.</h1>
+  <p class="sub">Your wallet lives in your device's passkey. You fund it yourself, give a small agent key a limit, an allowlist and an end date, let it do one payment, and take the key back. Nobody else, including us, can move your funds or revoke your key.</p>
+
+  <div id="err" class="note bad" style="display:none;margin-bottom:var(--s4)"></div>
+
+  <section class="panel step" id="s1">
+    <div class="head"><span class="num">1</span><h2>Create your wallet</h2><span class="chip idle" id="s1chip">Not yet</span></div>
+    <p>One passkey prompt (Face ID, fingerprint or your device PIN). The passkey is the only key to this wallet and stays on your device.</p>
+    <div class="actions"><button class="btn" id="create">Create wallet with passkey <span class="ico">→</span></button><button class="btn ghost" id="restore">I already have one</button></div>
+    <div id="s1out"></div>
+  </section>
+
+  <section class="panel step locked" id="s2">
+    <div class="head"><span class="num">2</span><h2>Fund it yourself</h2><span class="chip idle" id="s2chip">Waiting</span></div>
+    <p>Send <b class="tok"></b> and <b class="nat"></b> on the <b class="mono net"></b> network to your wallet address. Use your own exchange or wallet: the guide shows how.</p>
+    <dl class="kv"><dt>Your address</dt><dd id="addr">—</dd><dt><span class="tok"></span> balance</dt><dd id="btok">—</dd><dt><span class="nat"></span> balance</dt><dd id="bnat">—</dd><dt>Needed for setup</dt><dd id="need">—</dd></dl>
+    <div class="actions"><button class="btn ghost small" id="refresh">Refresh balances</button></div>
+  </section>
+
+  <section class="panel step locked" id="s3">
+    <div class="head"><span class="num">3</span><h2>Give the agent a capped key</h2><span class="chip idle" id="s3chip">Not granted</span></div>
+    <div class="meaning">
+      <div><b>Cap</b>The most the agent can spend per <span class="per"></span>, fees included. Enforced by your wallet onchain.</div>
+      <div><b>Allowlist</b>The agent can only call the <span class="tok"></span> contract. Anything else is refused.</div>
+      <div><b>Expiry</b>The key stops working at this time even if you forget it.</div>
+    </div>
+    <div class="field"><label for="cap">Cap per <span class="per"></span> (<span class="tok"></span>) and hours until expiry</label><input type="text" class="amt mono" id="cap" inputmode="decimal" /><input type="text" class="amt mono" id="hours" inputmode="numeric" /></div>
+    <div class="actions"><button class="btn" id="grant">Grant key <span class="ico">→</span></button></div>
+    <div id="s3out"></div>
+  </section>
+
+  <section class="panel step locked" id="s4">
+    <div class="head"><span class="num">4</span><h2>The job: check, then pay</h2><span class="chip idle" id="s4chip">Not run</span></div>
+    <p>Paste who you want to pay. The agent first checks them at the door: a verified human behind them (Self Agent ID) or a registered agent identity (ERC-8004). It pays only if they pass.</p>
+    <div class="field"><label for="payee">Payee address and amount (<span class="tok"></span>)</label><input type="text" id="payee" placeholder="0x…" spellcheck="false" autocomplete="off" /><input type="text" class="amt mono" id="amt" value="0.10" inputmode="decimal" /></div>
+    <div class="actions"><button class="btn ghost" id="checkOnly">Check only</button><button class="btn" id="pay">Check and pay <span class="ico">→</span></button></div>
+    <div id="s4out"></div>
+  </section>
+
+  <section class="panel step locked" id="s5">
+    <div class="head"><span class="num">5</span><h2>Take the key back</h2><span class="chip idle" id="s5chip">Active keys: —</span></div>
+    <p>One passkey prompt. After this the agent's key is dead onchain: any payment it tries is refused. Works from any browser, because it reads your keys from the chain.</p>
+    <div class="actions"><button class="btn danger" id="revoke">Revoke agent key</button></div>
+    <div id="s5out"></div>
+    <div class="field" style="margin-top:var(--s5)"><label for="wto">Send your leftover <span class="tok"></span> back to your own exchange or wallet (on <span class="net"></span>)</label><input type="text" id="wto" placeholder="0x…" spellcheck="false" autocomplete="off" /><input type="text" class="amt mono" id="wamt" inputmode="decimal" placeholder="amount" /></div>
+    <div class="actions"><button class="btn ghost" id="withdraw">Send back</button></div>
+    <div id="s6out"></div>
+  </section>
+</div></main>
+<script type="module">
+import "/web/try.js";
+const $ = (id) => document.getElementById(id);
+const err = (e) => { const m = (e && e.message) || String(e); $("err").textContent = m; $("err").style.display = "grid"; console.error(e); };
+const clearErr = () => { $("err").style.display = "none"; };
+const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+async function busy(btn, fn) { clearErr(); const t = btn.innerHTML; btn.disabled = true; btn.textContent = "Working…"; try { return await fn(); } catch (e) { err(e); } finally { btn.disabled = false; btn.innerHTML = t; } }
+const chip = (id, cls, text) => { $(id).className = "chip " + cls; $(id).textContent = text; };
+const unlock = (n) => { for (let i = 2; i <= n; i++) $("s" + i).classList.remove("locked"); };
+
+let d;
+try { d = await window.darban.boot(); } catch (e) { err(e); throw e; }
+const c = d.cfg;
+document.querySelectorAll(".tok").forEach((x) => (x.textContent = c.token.symbol));
+document.querySelectorAll(".nat").forEach((x) => (x.textContent = c.native.symbol));
+document.querySelectorAll(".net").forEach((x) => (x.textContent = c.chainName));
+document.querySelectorAll(".per").forEach((x) => (x.textContent = c.period));
+$("cap").value = c.capDefaultUsd; $("hours").value = String(c.ttlHours);
+const txLink = (h) => `<a href="${c.explorer}/tx/${h}" target="_blank" rel="noopener">${short(h)} ↗</a>`;
+
+async function refresh() {
+  const a = d.walletAddress(); if (!a) return;
+  $("s1").classList.add("done"); chip("s1chip", "ok", "Ready");
+  $("s1out").innerHTML = `<div class="note"><div class="copy"><code>${a}</code><button class="btn ghost small" id="cp">Copy</button></div></div>`;
+  $("cp").onclick = () => navigator.clipboard.writeText(a);
+  $("addr").innerHTML = `<a href="${c.explorer}/address/${a}" target="_blank" rel="noopener">${a}</a>`;
+  unlock(5);
+  const [b, keys] = await Promise.all([d.balances(a), d.onchainSessions(a)]);
+  $("btok").textContent = `${b.token} ${c.token.symbol}`; $("bnat").textContent = `${b.native} ${c.native.symbol}`;
+  chip("s5chip", keys.length ? "warn" : "idle", `Active keys: ${keys.length}`);
+  if (keys.length) { $("s3").classList.add("done"); chip("s3chip", "ok", "Key active"); }
+  try {
+    const n = keys.length ? null : await d.grantNeeds(a);
+    if (n) { $("need").textContent = `≈ ${Number(n.nativeNeeded).toFixed(2)} ${c.native.symbol} one-time + a little ${c.token.symbol}`; const funded = n.sufficient && Number(b.token) > 0; chip("s2chip", funded ? "ok" : "warn", funded ? "Funded" : "Needs funds"); if (funded) $("s2").classList.add("done"); }
+    else { $("need").textContent = "Setup done"; chip("s2chip", "ok", "Funded"); $("s2").classList.add("done"); }
+  } catch (e) { $("need").textContent = "Could not read the quote: " + e.message; }
+}
+
+$("create").onclick = (ev) => busy(ev.currentTarget, async () => { await d.createWallet(); await refresh(); });
+$("restore").onclick = (ev) => busy(ev.currentTarget, async () => { await d.unlock(); await refresh(); });
+$("refresh").onclick = (ev) => busy(ev.currentTarget, refresh);
+$("grant").onclick = (ev) => busy(ev.currentTarget, async () => {
+  const cap = $("cap").value.trim(), hours = Number($("hours").value);
+  if (!/^\d+(\.\d+)?$/.test(cap) || !(hours > 0)) throw new Error("Enter a cap like 1.00 and a number of hours.");
+  const g = await d.grant(cap, hours);
+  $("s3out").innerHTML = `<div class="note ok"><div>Key granted: cap ${esc(cap)} ${c.token.symbol} per ${c.period}, ${c.token.symbol} contract only, ends in ${hours} h.</div>${g.grantTx ? `<div>Grant transaction ${txLink(g.grantTx)}</div>` : ""}</div>`;
+  await refresh();
+});
+function verdictHtml(r) {
+  const v = r.verdict;
+  return `<div class="copy"><span class="chip ${v.humanBacked ? "ok" : "idle"}">${v.humanBacked ? "Verified human" : "No verified human"}</span><span class="chip ${v.hasAgentIdentity ? "ok" : "idle"}">${v.hasAgentIdentity ? "ERC-8004 agent" : "No ERC-8004"}</span><span class="chip ${v.spendIsCapped ? "ok" : "idle"}">${v.spendIsCapped ? "Spend capped" : "No cap"}</span></div>`;
+}
+$("checkOnly").onclick = (ev) => busy(ev.currentTarget, async () => {
+  const r = await d.check($("payee").value.trim());
+  $("s4out").innerHTML = `<div class="note">${verdictHtml(r)}<div>${esc(r.verdict.summary)}</div></div>`;
+});
+$("pay").onclick = (ev) => busy(ev.currentTarget, async () => {
+  const amt = $("amt").value.trim(); if (!/^\d+(\.\d+)?$/.test(amt)) throw new Error("Enter an amount like 0.10.");
+  $("s4out").innerHTML = `<div class="note">Checking the payee, then paying…</div>`;
+  const r = await d.payJob($("payee").value.trim(), amt);
+  if (!r.paid) { chip("s4chip", "bad", "Refused"); $("s4out").innerHTML = `<div class="note bad">${verdictHtml(r.report)}<div>Not paid: ${esc(r.report.verdict.summary)}. The agent only pays a verified human or a registered agent.</div></div>`; return; }
+  chip("s4chip", "ok", "Paid"); $("s4").classList.add("done");
+  $("s4out").innerHTML = `<div class="note ok">${verdictHtml(r.report)}<div>Paid ${esc(amt)} ${c.token.symbol}. Transaction ${txLink(r.tx)}</div><div id="tagline">Reading the attribution tag from the chain…</div></div>`;
+  const t = await d.tagOf(r.tx).catch(() => null);
+  $("tagline").innerHTML = t ? `Tag on chain: <span class="mono">${esc(t.codes.join(","))}</span>` : "Tag not readable yet; check again on the explorer in a minute.";
+  await refresh();
+});
+$("revoke").onclick = (ev) => busy(ev.currentTarget, async () => {
+  const a = (await d.unlock()).address; const keys = await d.onchainSessions(a);
+  if (!keys.length) throw new Error("No active agent key on this wallet.");
+  const outs = []; for (const k of keys) outs.push(await d.revoke(k.publicKey));
+  chip("s5chip", "idle", "Active keys: 0"); $("s5").classList.add("done");
+  $("s5out").innerHTML = `<div class="note ok">Revoked. ${outs.map((o) => (o.tx ? txLink(o.tx) : o.status)).join(" ")}</div>`;
+  await refresh();
+});
+$("withdraw").onclick = (ev) => busy(ev.currentTarget, async () => {
+  const amt = $("wamt").value.trim(); if (!/^\d+(\.\d+)?$/.test(amt)) throw new Error("Enter an amount. Leave a few cents for the network fee, which is paid in " + c.token.symbol + ".");
+  const r = await d.withdraw($("wto").value.trim(), amt);
+  $("s6out").innerHTML = `<div class="note ok">Sent ${esc(amt)} ${c.token.symbol}. ${txLink(r.tx)}</div>`;
+  await refresh();
+});
+refresh().catch(err);
+</script>
+</body>
+</html>
