@@ -2,7 +2,19 @@
 
 Darban is a doorkeeper for AI agents that spend money. You give a small agent a **key with limits**: a spending cap, a list of the only things it can touch, and an end date. Before it pays anyone, it checks them at the door: is a verified human behind them, or a registered agent? Then you take the key back.
 
-You do everything yourself, from your own phone or laptop, with your own money (under US$4). Nobody else, including the Darban team, can move your funds or cancel your key.
+> **What it costs you (measured on Celo mainnet, prices from CoinGecko on 4 Dec 2026: 1 CELO ≈ US$0.0527 ≈ ₹4.90, 1 USD₮ ≈ ₹92.9)**
+>
+> | Item | Paid in | Amount | ≈ INR |
+> | --- | --- | --- | --- |
+> | One-time agent-key registration (Altana KeyStore; priced in US dollars, so the CELO figure moves with the price) | CELO | 18.9 CELO | ₹93 |
+> | Relay fee for the grant | USD₮ | 0.033 | ₹3 |
+> | The payment itself (your choice; example) | USD₮ | 0.10 | ₹9 |
+> | Relay fees for pay, revoke and send-back (about 0.005 each) | USD₮ | 0.015 | ₹1.4 |
+> | **Total for one run** | | **18.9 CELO + 0.15 USD₮ ≈ US$1.14** | **≈ ₹106** |
+>
+> **Recommended budget: 23 CELO + 1 USD₮ ≈ US$2.20 ≈ ₹206.** The relay wants about 21 CELO in the wallet before the grant, even though it uses about 18.9. You can send leftover USD₮ back at the end; leftover CELO (about 4) stays in the Darban wallet. You pay no other gas: Altana's relay submits the transactions and takes its fee in USD₮.
+
+You do everything yourself, from your own phone or laptop, with your own money (about US$2). Nobody else, including the Darban team, can move your funds or cancel your key.
 
 **Link:** `https://<darban-host>/try` (the page) · `https://<darban-host>/guide` (this guide)
 
@@ -17,17 +29,17 @@ You need somewhere to buy two Celo tokens and send them out.
 
 The Darban wallet itself is created on the page in step 3. Its key is a **passkey** on your device, so there is no seed phrase to write down.
 
-## 2. Get the tokens yourself (about US$3–4)
+## 2. Get the tokens yourself (about US$2.20, ₹206)
 
 | What | How much | Why |
 | --- | --- | --- |
-| CELO | about **25 CELO** (≈ US$1.50) | A one-time setup fee to register your agent key on Celo. The page shows the exact live figure under "Needed for setup". |
-| USD₮ | about **2 USD₮** | The money your agent pays with, plus small network fees. |
+| CELO | **23 CELO** (≈ US$1.21, ₹113) | The one-time fee to register your agent key; about 18.9 CELO is used. The page shows the live figure under "Needed for setup". |
+| USD₮ | **1 USD₮** (≈ ₹93) | The payment your agent makes, plus relay fees of a few cents. |
 
-1. Buy about 30 CELO.
+1. Buy about 25 CELO (exchange withdrawal fees vary).
 2. When you withdraw, the **network must say Celo**. If it doesn't, stop.
 3. If your exchange lets you withdraw USD₮ on the Celo network, withdraw 2 USD₮ directly.
-4. If it doesn't, send the CELO to MiniPay or Valora, swap about US$2 of it into USD₮ there, then send both tokens on.
+4. If it doesn't, send the CELO to MiniPay or Valora, swap about US$1 of it into USD₮ there, then send both tokens on.
 
 > Please buy these yourself. For the event to count it, the money must not come from the Darban team.
 
@@ -95,7 +107,7 @@ Nothing else. Reply to the person who sent you this guide with:
 
 | You see | Do this |
 | --- | --- |
-| "Not enough CELO for the registration" | Send more CELO; the page shows the live figure under "Needed for setup". It is a one-time fee. |
+| "Not enough CELO for the registration" | Send more CELO until you hold the figure the page shows under "Needed for setup" (about 21 CELO on 4 Dec). About 18.9 is used once; the rest stays in your wallet. |
 | The passkey prompt never appears | Use Chrome or Safari, not an in-app browser (WhatsApp, Instagram). Switch on screen lock and passkeys on the device. |
 | A new phone or a cleared browser | Tap **I already have one** and approve your passkey; your wallet comes back. Passkeys synced by iCloud or Google work on your other devices. |
 | "Not paid: no verified human…" | The agent did its job: that address is neither a verified human nor a registered agent. Pick a payee who is. |
