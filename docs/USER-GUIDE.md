@@ -111,5 +111,5 @@ Nothing else. Reply to the person who sent you this guide with:
 | The passkey prompt never appears | Use Chrome or Safari, not an in-app browser (WhatsApp, Instagram). Switch on screen lock and passkeys on the device. |
 | A new phone or a cleared browser | Tap **I already have one** and approve your passkey; your wallet comes back. Passkeys synced by iCloud or Google work on your other devices. |
 | "Not paid: no verified human…" | The agent did its job: that address is neither a verified human nor a registered agent. Pick a payee who is. |
-| "This session key is not allowed" or "Key … is unknown" | The key expired, went over its cap, or was revoked. Grant a new one in step 4. |
+| "This session key is not allowed" or "Key … is unknown" | The key expired, went over its cap, or was revoked. Grant a new one in step 4. Each new key costs another registration fee of about 10.5 CELO (≈ US$0.55), so the budget above covers one key. |
 | A withdrawal on the exchange shows a different network | Cancel. Only send on the **Celo** network. |

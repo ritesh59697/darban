@@ -1,0 +1,10 @@
+{
+  "_comment": "Demo recording settings (read by render.sh / record.mjs). Addresses of the demo payees are derived from .env keys at render time.",
+  "liveUrl": "https://darban-gate.onrender.com",
+  "explorerUi": "https://celo.blockscout.com",
+  "agentId": "10249",
+  "demoDailyLimit": 2,
+  "view": { "w": 1440, "h": 810 },
+  "out": { "w": 1920, "h": 1080, "fps": 30, "loudnessLufs": -16 },
+  "timing": { "leadMs": 400, "tailMs": 900, "fastForwardTargetS": 2.5 }
+}

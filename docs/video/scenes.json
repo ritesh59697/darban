@@ -1,0 +1,65 @@
+{
+  "_comment": "Narration and captions for the Darban demo (docs/video-script.md). 'voice' is spoken by Kokoro, 'caption' is burned in. Edit here, then run ./render.sh.",
+  "scenes": [
+    {
+      "id": "title",
+      "voice": "Darban. A doorkeeper for agent payments on Celo. Before an agent pays anyone, it asks who is really on the other side.",
+      "caption": ""
+    },
+    {
+      "id": "problem",
+      "voice": "Agents are starting to pay each other. But a wallet address tells you nothing. Is a real person behind it? Is it a registered agent? And how much can my own agent spend before I notice? Darban answers those three questions at the door. This is the live site, on Celo mainnet.",
+      "caption": "Live on Celo mainnet: darban-gate.onrender.com"
+    },
+    {
+      "id": "grant",
+      "voice": "This is the owner's console. The owner grants the agent a session key from an Altana smart wallet. It has a spend cap per day, an allowlist with only the stablecoin contract, and an expiry. All three are enforced onchain, and only the owner can take the key back.",
+      "caption": "Owner grants a session key: daily cap, USD₮-only allowlist, expiry"
+    },
+    {
+      "id": "unverified",
+      "voice": "First, an agent with no human proof asks the Gate for a check. It is turned away with a four oh one, and never even sees a price.",
+      "caption": "No Self Agent ID proof: 401, never shown a price"
+    },
+    {
+      "id": "pay",
+      "voice": "Now the job. Agent A carries a Self Agent ID, backed by a passport check. It buys a check on the payee over x four oh two, through Celo's own facilitator. The payee has a verified human behind it, so the agent pays it, from its capped session.",
+      "caption": "Verified agent pays for the check over x402, then pays a verified payee"
+    },
+    {
+      "id": "refuse",
+      "voice": "Agent B, run by the same person, checks a payee with no verified human and no agent identity. The owner's rule says no, so nothing is paid.",
+      "caption": "Payee with no verified human and no ERC-8004 identity: not paid"
+    },
+    {
+      "id": "limit",
+      "voice": "Each person gets one daily allowance at the Gate, shared by all of their agents. For this demo the limit is two. Agent A and agent B have used it, so agent A's next request gets a four twenty nine.",
+      "caption": "Two agents, one person, one limit: 429 (limit set to 2 for the demo)"
+    },
+    {
+      "id": "offlist",
+      "voice": "The agent now tries a call that is not on its allowlist. The session key refuses it, before anything is sent.",
+      "caption": "Call outside the allowlist: refused"
+    },
+    {
+      "id": "revoke",
+      "voice": "The owner revokes the key in one transaction. The agent tries to pay again, and it is stopped.",
+      "caption": "Revoke in one transaction: the agent is stopped"
+    },
+    {
+      "id": "proof",
+      "voice": "Everything here is on Celo mainnet. Every agent transaction carries the event's attribution tag, which Celo's own verify function reads back. And the agent's E R C eighty oh four identity, number ten two four nine, points at the live Gate.",
+      "caption": "Onchain proof: attribution tag via verifyTx, ERC-8004 agent 10249"
+    },
+    {
+      "id": "outside",
+      "voice": "Anyone can try it with their own wallet. A passkey wallet in the browser, a capped agent key, one checked payment, and a revoke, with a step by step guide.",
+      "caption": "Try it yourself: /try, with the guide at /guide"
+    },
+    {
+      "id": "end",
+      "voice": "Darban. Self Agent ID decides who is served. Altana decides what the agent can spend. Built on Celo.",
+      "caption": ""
+    }
+  ]
+}

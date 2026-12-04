@@ -64,10 +64,12 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
   - agent A again → 429 shared allowance; unsigned → 401
   - offlist: refused before send by SDK/relay (no tx)
   - revoke 0x295e40cd… (untagged admin tx, fee 0.00497 USD₮); after it: execute fails "key unknown", x402 fails (ERC-1271 checker gone), Keystore sessions = []
-  - Balances after: 6.24 CELO, 0.98 USD₮. To demo again on video: `npm run agent -- grant` (new session; KeyStore fee already paid)
+  - Balances after: 6.24 CELO, 0.98 USD₮. To demo again: `npm run agent -- grant` — costs another KeyStore registration (~10.5 CELO, ≈$0.50) per new session key (see correction below)
 - [ ] Register PayTo 0x0714…DcB7 with Loops House (playground) if not yet
 - [x] Outside-user flow built Dec 4: /try (passkey Altana wallet in browser, browser-held session key, browser payee check, tagged payout, revoke from chain, send-back) + /guide (docs/USER-GUIDE.md). Tested without funds: page boots, payee check (verified/unverified), onchain key list, grant quote (needs ≈20.9 CELO one-time), tag read-back, no-session error, 375px no overflow. NOT tested: browser passkey creation, a funded grant/pay/revoke from a passkey wallet (needs a real user's funds; we must not fund it).
 - [x] Hosted Dec 4 on Render (blueprint `darban`, service darban-gate, free plan, sleeps when idle): https://darban-gate.onrender.com — /, /try, /guide, /api/config all 200; unsigned /check → 401; /try boots and runs the payee check live. GATE_PUBLIC_URL set there.
 - [x] ERC-8004 agent 10249 endpoint updated to https://darban-gate.onrender.com (tx 0xa2ef7c8800f6062ba0cbb13476dd8f3944a6e704fe41fa5af3cc3edbae239bf1, Dec 4; `npm run agent:uri -- 10249`)
 - [ ] Outside user job (guide: /guide; consent line in section 8)
 - [ ] README, demo script, X post, submit
+
+- Correction Dec 4: the Altana KeyStore registration fee (≈ $0.50 in CELO, +10% margin) is charged **per key registered**, not once per wallet. The first grant registered the admin key and the session key (≈ 18.9 CELO); every later grant registers one new session key (≈ 10.5 CELO). Found when the video's live grant was refused with 6.24 CELO in the wallet (nothing spent).

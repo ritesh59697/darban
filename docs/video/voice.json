@@ -1,0 +1,18 @@
+{
+  "_comment": "Narration settings for voice.py: Kokoro-82M run locally (open source). Same voice as the Sluice video.",
+  "sampleRate": 48000,
+  "trimThresholdDb": -50,
+  "kokoro": {
+    "repoId": "hexgrad/Kokoro-82M",
+    "voice": "am_michael",
+    "langCode": "a",
+    "speed": 1.0,
+    "nativeRate": 24000,
+    "_pronunciations": "Spoken text only (misaki phonemes); captions stay as written.",
+    "pronunciations": {
+      "Darban": "dˈɑɹbən",
+      "Celo": "sˈɛloʊ",
+      "Altana": "æltˈɑnə"
+    }
+  }
+}

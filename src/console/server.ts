@@ -21,6 +21,7 @@ app.get("/api/state", wrap(async () => {
 app.post("/api/grant", wrap(() => act.grant()));
 app.post("/api/revoke", wrap(() => act.revoke()));
 app.post("/api/offlist", wrap(() => act.offlist()));
+app.post("/api/send", wrap((b) => act.send(b.address, b.usd)));
 app.post("/api/check", wrap((b) => act.check(b.address, { as: b.as as "A" | "B", unverified: b.unverified === "true" })));
 app.post("/api/pay", wrap((b) => act.pay(b.address, b.usd, { as: b.as as "A" | "B" })));
 app.use("/ui", express.static(fileURLToPath(new URL("../ui", import.meta.url))));
