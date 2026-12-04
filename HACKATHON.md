@@ -41,10 +41,16 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
 - Agent wallet (Altana / ERC-8004): `0x9F3E7884eCC3FE2a27AC75d7dcD2940af31DAB44`
 - Gate PayTo: `0x0714e53EC8680C61A6c06f77aD7877320743DcB7`
 
+## Notes
+- Altana relay rejects the Ethereum `provisionAlso` leg for Celo wallets ("price unavailable for asset eth"); we provision on Celo only (`ALTANA_PROVISION_ALSO=false`). Drafted as Altana product review (ALTANA_REVIEW.md, 5,000 XP if selected).
+- Expected Loops tag if derived from repo: `celo_7e0a3daff33f` (startup check refuses a mismatch).
+- Gate hosting: render.yaml blueprint (needs only X402_API_KEY, ATTRIBUTION_CODE, SELLER_PAY_TO). Fallback: `cloudflared tunnel --url http://localhost:8787`.
+- Not yet proven end to end: Altana session paying the Celo facilitator over EIP-3009 USD₮ via ERC-1271 — first mainnet run will tell; fallback is USDC (`X402_ASSET=USDC`).
+
 ## Status
 - [x] Requirements read, name picked, repo created, keys generated (Dec 4)
 - [ ] User: enroll, tag, x402 key, faucets, Self scans
-- [ ] Gate + agent + console built
+- [x] Gate + agent + console built (Dec 4); Gate 401s unsigned agents locally; check verified against a real mainnet Self agent (#231)
 - [ ] Mainnet: first tagged tx verified, session grant, x402 payment, revoke
 - [ ] Outside user job
 - [ ] README, demo script, X post, submit
