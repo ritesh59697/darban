@@ -24,9 +24,11 @@ _TBD — filled in with the outside user and the job done for them, with their t
 | Session grant (cap + allowlist + expiry) | [tx](https://celoscan.io/tx/0xe3ce56d05720bcb9a38d24aab60816ce30a0108a4ba0feb7d0ad70a22e9cb211) |
 | First tagged agent tx (verified with `verifyTx`) | [0x5f3403b1…](https://celoscan.io/tx/0x5f3403b1fe046c7c88c0bd99fdf17ee80261932a6b5d58bc62af472fe0398408) |
 | x402 payment via Celo facilitator | [0x8bc53b77…](https://celoscan.io/tx/0x8bc53b77794293069031adf25aba9bc9f330a34a3e3e8d77b1ef055542a80828): 0.01 USD₮, agent wallet → Gate PayTo, served to Self agent 259 |
-| Payee paid after the check | _tx TBD_ |
-| Off-allowlist call refused | _TBD_ |
-| Revoke, then the agent is stopped | _tx TBD_ |
+| Payee paid after the check | x402 check [0x5ca15b53…](https://celoscan.io/tx/0x5ca15b53dfac0c2b2f9b4f5ff3a044c2b6bdfe6fc710ad89badf5691367a160d) (verdict: verified human) → payout [0x827e1bf8…](https://celoscan.io/tx/0x827e1bf8b44b99b401a1b1728eae5d3419d69610003bbeae3fe0bf81dac65af7), 0.01 USD₮ from the session, tagged `celo_8601b1d6feb2` |
+| Unverified payee refused | agent B bought the check [0xc288341f…](https://celoscan.io/tx/0xc288341fd37c5daf7dbdc855b0edd0df9bc28eca8236941eeaa26c7542031163); verdict "no verified human, not on ERC-8004" fails the owner's rule, so nothing was paid |
+| Two agents, one person, one limit | with `PER_HUMAN_DAILY_CALLS=2`: agent A (259) one paid check, agent B (260) one paid check, then agent A → `429` "allowance used up, across all of their agents"; an unsigned bot → `401` |
+| Off-allowlist call refused | `approve` on another token: refused before sending ("This session key is not allowed to make this call") |
+| Revoke, then the agent is stopped | [0x295e40cd…](https://celoscan.io/tx/0x295e40cd0c8089b909febfd4ccf5fe44df9f890c9f890df03fb08b47ce955934); then a transfer fails ("Key hash … is unknown") and an x402 payment fails (the account no longer accepts the key's ERC-1271 signature); Keystore lists no active sessions |
 | Gate PayTo | [`0x0714…DcB7`](https://celoscan.io/address/0x0714e53EC8680C61A6c06f77aD7877320743DcB7) |
 
 Every call the agent sends through `execute` carries the ERC-8021 attribution tag (`altana,darban,celo_…`). The tag is set once on the Altana client ([`src/agent/altana.ts`](src/agent/altana.ts)). The issued code comes from `.env` and is format-checked at startup ([`src/config.ts`](src/config.ts)); `npm run tag:verify -- <hash>` reads it back from any mainnet tx. The owner's admin transactions (session grant, KeyStore and ERC-8004 registration, revoke) are built by the Altana SDK without a tag. x402 settlements cannot carry tags yet, so the Gate's PayTo address is registered with Loops House instead.

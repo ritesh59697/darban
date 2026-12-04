@@ -58,7 +58,13 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
 - [x] First tagged execute tx: 0.01 USD₮ to PayTo, 0x5f3403b1fe046c7c88c0bd99fdf17ee80261932a6b5d58bc62af472fe0398408 — Celo `verifyTx` reads altana,darban,celo_8601b1d6feb2, sender = agent wallet (Dec 4)
 - [x] Self agents registered Dec 4: A = agentId 259 (0xa43eb2F500f70019dA1952b44E912CB1ef46d130), B = 260 (0x7ab0A82a4BecbDDcc13409E83F2AA6Ab0876bbE7), both onchain_verified, linked to the agent wallet
 - [x] x402 payment via Celo facilitator Dec 4: 0x8bc53b77794293069031adf25aba9bc9f330a34a3e3e8d77b1ef055542a80828 — 0.01 USD₮ from the Altana session (EIP-3009 via ERC-1271 works on USD₮) to PayTo; served to agent 259. Untagged, as expected for x402 settlements (PayTo registration covers it)
-- [ ] Mainnet: pay job, two-agent limit demo, offlist, revoke
+- [x] Full mainnet run Dec 4 (Gate local, PER_HUMAN_DAILY_CALLS=2 via env for the demo):
+  - pay job: x402 check 0x5ca15b53… (served to agent 259, verdict verified human) → payout 0x827e1bf8… 0.01 USD₮ to agent A address, tag verified
+  - agent B check 0xc288341f… on PayTo → owner rule refuses payout
+  - agent A again → 429 shared allowance; unsigned → 401
+  - offlist: refused before send by SDK/relay (no tx)
+  - revoke 0x295e40cd… (untagged admin tx, fee 0.00497 USD₮); after it: execute fails "key unknown", x402 fails (ERC-1271 checker gone), Keystore sessions = []
+  - Balances after: 6.24 CELO, 0.98 USD₮. To demo again on video: `npm run agent -- grant` (new session; KeyStore fee already paid)
 - [ ] Register PayTo 0x0714…DcB7 with Loops House (playground) if not yet
 - [ ] Outside user job
 - [ ] README, demo script, X post, submit
