@@ -16,6 +16,8 @@ _TBD — filled in with the outside user and the job done for them, with their t
 
 ## Try it yourself (outside users)
 
+**Live:** https://darban-gate.onrender.com · try it: https://darban-gate.onrender.com/try · guide: https://darban-gate.onrender.com/guide
+
 `/try` on the Gate lets anyone run one real job from **their own** wallet, with their own funds. The guide is at `/guide` ([source](docs/USER-GUIDE.md)).
 
 - **Wallet:** an Altana passkey wallet created in the browser. The admin key never leaves the user's device.
@@ -31,6 +33,7 @@ _TBD — filled in with the outside user and the job done for them, with their t
 
 | What | Link |
 | --- | --- |
+| Darban Gate (Render) | https://darban-gate.onrender.com |
 | Agent wallet (Altana, EIP-7702) | [`0x9F3E…AB44`](https://celoscan.io/address/0x9F3E7884eCC3FE2a27AC75d7dcD2940af31DAB44) · [Keystore explorer](https://explorer.altana.network) |
 | ERC-8004 identity | agentId **10249** · [registration tx](https://celoscan.io/tx/0xfa5d7fa65a3758dc74b045844ad95eee5970d2cad9b1780945eb7f4c0967651a) |
 | Self Agent ID | agent A **259** (`0xa43e…d130`), agent B **260** (`0x7ab0…bbE7`), same person — `GET https://agent-api.self.xyz/api/agent/info/42220/<agentId>` |
