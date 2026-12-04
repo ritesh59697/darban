@@ -20,10 +20,10 @@ _TBD — filled in with the outside user and the job done for them, with their t
 | --- | --- |
 | Agent wallet (Altana, EIP-7702) | [`0x9F3E…AB44`](https://celoscan.io/address/0x9F3E7884eCC3FE2a27AC75d7dcD2940af31DAB44) · [Keystore explorer](https://explorer.altana.network) |
 | ERC-8004 identity | agentId **10249** · [registration tx](https://celoscan.io/tx/0xfa5d7fa65a3758dc74b045844ad95eee5970d2cad9b1780945eb7f4c0967651a) |
-| Self Agent ID | agent A _TBD_, agent B _TBD_ (same person) — `GET https://agent-api.self.xyz/api/agent/info/42220/<agentId>` |
+| Self Agent ID | agent A **259** (`0xa43e…d130`), agent B **260** (`0x7ab0…bbE7`), same person — `GET https://agent-api.self.xyz/api/agent/info/42220/<agentId>` |
 | Session grant (cap + allowlist + expiry) | [tx](https://celoscan.io/tx/0xe3ce56d05720bcb9a38d24aab60816ce30a0108a4ba0feb7d0ad70a22e9cb211) |
 | First tagged agent tx (verified with `verifyTx`) | [0x5f3403b1…](https://celoscan.io/tx/0x5f3403b1fe046c7c88c0bd99fdf17ee80261932a6b5d58bc62af472fe0398408) |
-| x402 payment via Celo facilitator | _tx TBD_ |
+| x402 payment via Celo facilitator | [0x8bc53b77…](https://celoscan.io/tx/0x8bc53b77794293069031adf25aba9bc9f330a34a3e3e8d77b1ef055542a80828): 0.01 USD₮, agent wallet → Gate PayTo, served to Self agent 259 |
 | Payee paid after the check | _tx TBD_ |
 | Off-allowlist call refused | _TBD_ |
 | Revoke, then the agent is stopped | _tx TBD_ |

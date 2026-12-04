@@ -56,6 +56,9 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
 - [x] Gate + agent + console built (Dec 4); Gate 401s unsigned agents locally; check verified against a real mainnet Self agent (#231)
 - [x] Funded Dec 4 (25 CELO, 1.1 USD₮). Session grant tx 0xe3ce56d0… and ERC-8004 agentId 10249 (tx 0xfa5d7fa6…)
 - [x] First tagged execute tx: 0.01 USD₮ to PayTo, 0x5f3403b1fe046c7c88c0bd99fdf17ee80261932a6b5d58bc62af472fe0398408 — Celo `verifyTx` reads altana,darban,celo_8601b1d6feb2, sender = agent wallet (Dec 4)
-- [ ] Mainnet: x402 payment, pay job, offlist, revoke
+- [x] Self agents registered Dec 4: A = agentId 259 (0xa43eb2F500f70019dA1952b44E912CB1ef46d130), B = 260 (0x7ab0A82a4BecbDDcc13409E83F2AA6Ab0876bbE7), both onchain_verified, linked to the agent wallet
+- [x] x402 payment via Celo facilitator Dec 4: 0x8bc53b77794293069031adf25aba9bc9f330a34a3e3e8d77b1ef055542a80828 — 0.01 USD₮ from the Altana session (EIP-3009 via ERC-1271 works on USD₮) to PayTo; served to agent 259. Untagged, as expected for x402 settlements (PayTo registration covers it)
+- [ ] Mainnet: pay job, two-agent limit demo, offlist, revoke
+- [ ] Register PayTo 0x0714…DcB7 with Loops House (playground) if not yet
 - [ ] Outside user job
 - [ ] README, demo script, X post, submit
