@@ -4,8 +4,11 @@ import { createClient, signerFromPrivateKey, serializeSession, deserializeSessio
 import { env, attributionCodes } from "../config.js";
 
 export function altana() {
-  const network = networkByChainId(Number(env("CHAIN_ID")));
-  if (!network) throw new Error(`Altana has no config for chain ${env("CHAIN_ID")}`);
+  const base = networkByChainId(Number(env("CHAIN_ID")));
+  if (!base) throw new Error(`Altana has no config for chain ${env("CHAIN_ID")}`);
+  // The SDK also provisions a Celo wallet on Ethereum (provisionAlso), and the relay currently rejects that leg
+  // ("price unavailable for asset eth", Dec 4 2026). Darban acts on Celo only, so provision there alone unless asked.
+  const network = env("ALTANA_PROVISION_ALSO", { optional: true }) === "true" ? base : { ...base, provisionAlso: undefined };
   return createClient({
     chains: [network],
     appCode: attributionCodes(), // throws if the Loops House tag is missing or doesn't match the repo
