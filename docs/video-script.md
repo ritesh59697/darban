@@ -1,4 +1,4 @@
-# Darban demo video script (about 2:30)
+# Darban demo video script (about 2:50)
 
 This video is for the Altana Smart Agentic Wallets and Self Agent ID judges. Every action in it is real and runs on Celo mainnet.
 
@@ -12,12 +12,12 @@ This video is for the Altana Smart Agentic Wallets and Self Agent ID judges. Eve
 - The landing page, `/try` and `/guide` come from the live Gate at https://darban-gate.onrender.com.
 - **Owner console:** it runs on 127.0.0.1 with the owner's key from `.env`.
 - **Agent-side Gate:** the agent's paid checks go to a Gate on this laptop with `PER_HUMAN_DAILY_CALLS=2`. That makes the shared-limit `429` show up after two paid checks instead of twenty. Everything else in it matches the hosted Gate: same code, same facilitator, same PayTo. The caption says so.
-- **Live transactions, about 0.08 USD₮ in total:**
+- **Live transactions, about 0.08 USD₮ in total plus the key fee below:**
   - the grant;
   - one x402 check and one payout (agent A);
   - one x402 check (agent B);
   - the revoke.
-- **No CELO is spent.** The one-time key registration was already paid.
+- **CELO:** each grant registers a new session key in the Altana KeyStore, about 10.5 CELO (≈ $0.50 plus margin) per render.
 - **Fast-forward:** waits for Celo confirmation are sped up and labelled.
 
 ## Scenes
