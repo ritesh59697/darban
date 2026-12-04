@@ -10,7 +10,8 @@ import { ExactEvmScheme } from "@x402/evm/exact/server";
 import { getAddress, isAddress } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { env, num, facilitatorAsset, usdToUnits, attributionCodes } from "../config.js";
-import { chain } from "../chain.js";
+import { chain, publicClient } from "../chain.js";
+import { fileURLToPath } from "node:url";
 import { checkCounterparty } from "../check.js";
 import { record, entries } from "../ledger.js";
 import { renderDashboard } from "./dashboard.js";
@@ -102,6 +103,8 @@ app.get("/check/:address", async (req, res) => {
   res.json({ servedTo: { selfAgentId: agent.agentId.toString(), usedToday: usage.get(key), allowance: perHumanDaily }, ...report });
 });
 
+app.use("/ui", express.static(fileURLToPath(new URL("../ui", import.meta.url))));
+app.get("/api/meta", async (_req, res) => res.json({ chainId: env("CHAIN_ID"), block: (await publicClient().getBlockNumber()).toString() }));
 app.get("/api/ledger", (_req, res) => res.json(entries(200)));
 app.get("/", (_req, res) => res.type("html").send(renderDashboard({ payTo, asset: asset.symbol, priceUsd: env("PRICE_USD"), perHumanDaily, chainId: env("CHAIN_ID"), explorer: chain().blockExplorers!.default.url })));
 

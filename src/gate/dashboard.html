@@ -1,41 +1,307 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Darban Gate</title>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Darban · Know who your agent is paying</title>
+<meta name="description" content="Before your agent pays another agent, Darban checks the door: a verified human (Self Agent ID), an identity (ERC-8004), and onchain spend limits (Altana). 1¢ per check over x402 on Celo." />
+<link rel="stylesheet" href="/ui/tokens.css" />
 <style>
-:root { --bg:#f6f5f1; --panel:#fff; --ink:#1b1a17; --muted:#6b675e; --line:#e4e1d8; --accent:#2f5d50; --danger:#a33a2a; --ok:#2f6f3e; --warn:#9a6a12; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
-@media (prefers-color-scheme: dark) { :root { --bg:#151513; --panel:#1d1c19; --ink:#ecebe6; --muted:#9a968b; --line:#2e2c27; --accent:#7fb8a4; --danger:#e07a68; --ok:#7cc58e; --warn:#e0b45a; } }
-* { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif }
-main { max-width:900px; margin:0 auto; padding:32px 16px 64px }
-h1 { font-size:26px; margin:0 0 6px; letter-spacing:-.01em } .lead { color:var(--muted); margin:0 0 24px; max-width:640px }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px }
-h2 { font-size:14px; color:var(--muted); margin:0 0 10px } dl { display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin:0 } dt { color:var(--muted) } dd { margin:0; overflow-wrap:anywhere }
-.mono { font-family:var(--mono); font-size:13px } pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font:12px/1.45 var(--mono) }
-table { width:100%; border-collapse:collapse; font-size:13px } td,th { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top } th { color:var(--muted) }
-.pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid currentColor } .on{color:var(--ok)} .off{color:var(--danger)} .lim{color:var(--warn)} a{color:var(--accent)}
-</style></head>
-<body><main>
-<h1>Darban Gate</h1>
-<p class="lead">Before your agent pays or serves another agent, ask Darban: is a real person behind it (Self Agent ID), who is it (ERC-8004), and what is it allowed to spend (Altana Keystore). Sold per request over x402 on Celo, and only to agents with a verified human behind them.</p>
-<section class="card"><h2>Terms</h2><dl>
-<dt>Price</dt><dd>{{priceUsd}} USD in {{asset}} per check, settled by Celo's x402 facilitator</dd>
-<dt>Who is served</dt><dd>Agents registered with Self Agent ID on Celo (chain {{chainId}}) with a fresh human proof. Anyone else gets 401 and never sees a price.</dd>
-<dt>Per-person limit</dt><dd>{{perHumanDaily}} checks a day per human, shared by every agent that human runs</dd>
-<dt>PayTo</dt><dd class="mono">{{payTo}}</dd>
-</dl></section>
-<section class="card"><h2>Call it</h2>
-<pre>GET /check/&lt;address&gt;
-x-self-agent-signature / -timestamp / -address   (sign with @selfxyz/agent-sdk: agent.fetch or agent.signRequest)
-→ 402 with the x402 price → pay → 200 with the report</pre></section>
-<section class="card"><h2>Live activity</h2><div id="feed" class="mono">loading…</div></section>
-</main>
+  /* nav */
+  nav.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--ground) 82%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  nav.top .wrap { display: flex; align-items: center; gap: var(--s5); height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 500 20px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
+  .logo svg { color: var(--accent); }
+  nav.top .links { display: flex; gap: var(--s5); margin: 0 auto; }
+  nav.top .links a { font-size: 14px; color: var(--muted); text-decoration: none; }
+  nav.top .links a:hover { color: var(--text); }
+  nav.top .right { display: flex; gap: var(--s2); align-items: center; }
+  @media (max-width: 860px) { nav.top .links { display: none; } nav.top .right { margin-left: auto; } }
+
+  /* hero */
+  .hero { padding: var(--s7) 0 var(--s7); }
+  .eyebrow { display: inline-flex; gap: 10px; align-items: center; margin-bottom: var(--s5); }
+  h1 { font: 500 clamp(44px, 6.6vw, 88px)/0.96 var(--display); letter-spacing: -0.035em; margin: 0 0 var(--s5); max-width: 13ch; }
+  h1 .soft { color: var(--faint); }
+  .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 56ch; margin: 0 0 var(--s6); }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--s3); }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin-top: var(--s5); }
+  .facts span { font: 500 11px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+  .facts svg { color: var(--accent); }
+
+  /* product mock */
+  .mockwrap { position: relative; margin-top: var(--s6); }
+  .browser { overflow: hidden; }
+  .browser .bar { display: flex; align-items: center; gap: var(--s3); padding: 12px 16px; border-bottom: 1px solid var(--rule); background: var(--sunk); }
+  .dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
+  .url { flex: 1; max-width: 420px; margin: 0 auto; padding: 5px 12px; border-radius: var(--r-pill); background: var(--panel); font: 12px/1.4 var(--mono); color: var(--muted); text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .appgrid { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .appgrid > div { padding: var(--s5); }
+  .appgrid > div + div { border-left: 1px solid var(--rule); }
+  @media (max-width: 860px) { .appgrid { grid-template-columns: 1fr; } .appgrid > div + div { border-left: 0; border-top: 1px solid var(--rule); } }
+  .req { font: 13px/1.5 var(--mono); padding: 10px 12px; background: var(--sunk); border-radius: var(--r-inner); margin: var(--s2) 0 var(--s4); overflow-wrap: anywhere; }
+  .rows { display: grid; gap: 0; }
+  .rows .r { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+  .rows .r:last-child { border-bottom: 0; }
+  .meter { margin-top: var(--s2); height: 6px; border-radius: var(--r-pill); background: var(--sunk); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 8px var(--s4); font-size: 14px; margin-top: var(--s3); }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; text-align: right; font-family: var(--mono); font-size: 13px; }
+  .toast { position: absolute; right: clamp(12px, 4vw, 40px); bottom: -22px; display: flex; gap: var(--s3); align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-panel); box-shadow: var(--shadow-float); max-width: calc(100% - 24px); }
+  .toast .x { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--bad-bg); color: var(--bad); }
+  @media (max-width: 640px) { .toast { position: static; margin: calc(-1 * var(--s4)) var(--s3) 0; max-width: none; } }
+  .toast b { font-weight: 600; font-size: 14px; display: block; } .toast small { font: 12px var(--mono); color: var(--muted); }
+
+  /* dark band */
+  .band { background: var(--band); color: var(--band-text); margin-top: var(--s9); padding: var(--s6) 0; }
+  .band .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s7); }
+  .band .label { color: var(--band-muted); }
+  .band .stack { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); font: 500 18px/1.2 var(--display); letter-spacing: -.01em; }
+  .band .live { margin-left: auto; font: 13px var(--mono); color: var(--band-muted); display: flex; gap: var(--s4); }
+  .band .live b { color: var(--band-text); font-weight: 500; }
+
+  /* sections */
+  section.sec { padding: var(--s9) 0 0; }
+  h2 { font: 500 clamp(34px, 4.6vw, 54px)/1 var(--display); letter-spacing: -0.03em; margin: 0 0 var(--s4); max-width: 18ch; }
+  .sub { color: var(--muted); max-width: 60ch; margin: 0 0 var(--s7); font-size: 18px; }
+  .steps { border-top: 1px solid var(--text); }
+  .step { display: grid; grid-template-columns: 80px 1fr 1.2fr; gap: var(--s5); padding: var(--s5) 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .step .n { font: 500 13px var(--mono); color: var(--accent); }
+  .step h3 { font: 500 24px/1.15 var(--display); letter-spacing: -.02em; margin: 0; }
+  .step p { margin: 0; color: var(--muted); }
+  .step code { font: 13px var(--mono); background: var(--sunk); padding: 1px 6px; border-radius: 6px; color: var(--text); }
+  @media (max-width: 760px) { .step { grid-template-columns: 1fr; gap: var(--s2); } }
+
+  /* try the door */
+  .door { display: grid; grid-template-columns: 340px 1fr; gap: var(--s5); }
+  @media (max-width: 860px) { .door { grid-template-columns: 1fr; } }
+  .callers { display: grid; gap: var(--s2); align-content: start; }
+  .caller { text-align: left; padding: var(--s4); border-radius: var(--r-panel); border: 1px solid var(--rule); background: var(--panel); cursor: pointer; font: inherit; color: inherit; display: grid; gap: 4px; transition: border-color .15s ease; }
+  .caller:hover { border-color: var(--faint); }
+  .caller[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .caller b { font-weight: 600; } .caller span { font-size: 13px; color: var(--muted); }
+  .out { padding: var(--s5); min-height: 330px; display: grid; align-content: start; gap: var(--s4); }
+  .trace { display: grid; gap: 0; }
+  .trace .t { display: grid; grid-template-columns: 26px 1fr auto; gap: var(--s3); padding: 10px 0; border-bottom: 1px dashed var(--rule); align-items: center; font-size: 14px; }
+  .trace .t:last-child { border-bottom: 0; }
+  .trace .t .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 500 11px var(--mono); background: var(--sunk); color: var(--muted); }
+  .trace .t.skip { opacity: .4; }
+  .reset { background: none; border: 0; color: var(--muted); font: 12px var(--mono); text-decoration: underline; cursor: pointer; padding: 0; justify-self: start; }
+
+  /* proof */
+  .feed { overflow: hidden; }
+  .feed table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .feed th { text-align: left; padding: 12px var(--s4); border-bottom: 1px solid var(--rule); }
+  .feed td { padding: 12px var(--s4); border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .feed tr:last-child td { border-bottom: 0; }
+  .feed td.when { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+  .state { padding: var(--s7) var(--s5); text-align: center; color: var(--muted); }
+  .state b { display: block; color: var(--text); font: 500 20px var(--display); margin-bottom: 6px; }
+  .skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--sunk), var(--rule), var(--sunk)); background-size: 200% 100%; animation: sh 1.2s linear infinite; }
+  @keyframes sh { to { background-position: -200% 0; } }
+  @media (max-width: 640px) { .feed .hide-sm { display: none; } }
+
+  .terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: var(--s5); }
+  .terms > div { padding: var(--s4) var(--s5) var(--s4) 0; border-top: 1px solid var(--rule); }
+  .terms .v { font: 500 22px/1.2 var(--display); letter-spacing: -.01em; margin-top: 8px; overflow-wrap: anywhere; }
+  .terms .v.mono { font: 500 14px/1.5 var(--mono); }
+  @media (max-width: 860px) { .terms { grid-template-columns: 1fr 1fr; } }
+
+  details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
+  details:first-of-type { border-top: 1px solid var(--text); }
+  summary { cursor: pointer; font: 500 20px/1.3 var(--display); letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: var(--s4); }
+  summary::after { content: "+"; font-family: var(--mono); color: var(--accent); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: var(--s3) 0 0; max-width: 70ch; }
+  footer { margin-top: var(--s9); padding: var(--s6) 0; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: space-between; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+</svg>
+
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#"><svg width="22" height="22"><use href="#i-door"/></svg>Darban</a>
+  <div class="links"><a href="#how">How it works</a><a href="#door">Try the door</a><a href="#proof">Live activity</a><a href="#faq">FAQ</a></div>
+  <div class="right">
+    <a class="btn ghost small" href="https://github.com/ritesh59697/darban" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-gh"/></svg>GitHub</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow"><span class="chip ok">Live on Celo · chain {{chainId}}</span></div>
+  <h1>Know who your agent is paying. <span class="soft">Before it pays.</span></h1>
+  <p class="lede">Darban checks a counterparty at the door: is a real person behind it, who is it, and what is it allowed to spend? It costs one cent over x402, and it only answers agents that have a verified human behind them.</p>
+  <div class="ctas">
+    <a class="btn" href="#door">Try the door <span class="ico"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+    <a class="btn ghost" href="#proof">See live activity</a>
+  </div>
+  <div class="facts">
+    <span><svg width="12" height="12"><use href="#i-check"/></svg>Self Agent ID gate</span>
+    <span><svg width="12" height="12"><use href="#i-check"/></svg>One limit per human</span>
+    <span><svg width="12" height="12"><use href="#i-check"/></svg>Caps enforced onchain</span>
+  </div>
+
+  <div class="mockwrap">
+    <div class="panel browser" role="img" aria-label="Darban answering a counterparty check for Self agent 231">
+      <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">darban · GET /check/0xb2861B3C39B36174956415Ff12c0419cC072D0a0</div></div>
+      <div class="appgrid">
+        <div>
+          <div class="label">Request</div>
+          <div class="req">GET /check/0xb286…D0a0<br><span style="color:var(--muted)">x-self-agent-signature · 0x5f1c…9a02<br>x-payment · {{priceUsd}} {{asset}} · exact · eip155:{{chainId}}</span></div>
+          <div class="label">Verdict</div>
+          <div class="rows">
+            <div class="r"><span>A verified human stands behind it</span><span class="chip ok">Self #231</span></div>
+            <div class="r"><span>Registered agent identity</span><span class="chip bad">No ERC-8004</span></div>
+            <div class="r"><span>Acting under an onchain spend cap</span><span class="chip warn">No cap</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="label">Your agent's session · Altana</div>
+          <dl class="kv">
+            <dt>Spend cap</dt><dd>0.25 {{asset}} / day</dd>
+            <dt>Spent today</dt><dd>0.02 {{asset}}</dd>
+          </dl>
+          <div class="meter"><i style="width:8%"></i></div>
+          <dl class="kv" style="margin-top:var(--s4)">
+            <dt>Allowlist</dt><dd>{{asset}} 0x4806…3D5e</dd>
+            <dt>Expires</dt><dd>in 71h 12m</dd>
+            <dt>This person today</dt><dd>3 / {{perHumanDaily}} checks</dd>
+          </dl>
+          <div style="margin-top:var(--s5);display:flex;gap:var(--s2);flex-wrap:wrap">
+            <span class="chip ok">Session active</span><span class="chip idle">Revocable in 1 tx</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast" aria-hidden="true">
+      <span class="x"><svg width="14" height="14"><use href="#i-x"/></svg></span>
+      <div><b>Agent turned away</b><small>401 · no human proof · never shown a price</small></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="band"><div class="wrap">
+  <span class="label">Built on</span>
+  <div class="stack"><span>Celo</span><span>Self Agent ID</span><span>Altana</span><span>x402</span><span>ERC-8004</span></div>
+  <div class="live"><span>chain <b>{{chainId}}</b></span><span>block <b id="block">…</b></span></div>
+</div></div>
+
+<section class="sec" id="how"><div class="wrap">
+  <h2>Three questions at the door.</h2>
+  <p class="sub">Agents now pay other agents. Darban answers what a careful person would ask before handing over money, from public onchain records, in one paid request.</p>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h3>Is a real person behind it?</h3><p>Darban reads the Self Agent ID registry on Celo. A passport-backed proof means one unique human, and nothing personal is shared.</p></div>
+    <div class="step"><span class="n">02</span><h3>Who is it?</h3><p>Darban looks the agent up in the ERC-8004 identity registry, which records who owns it and where to reach it.</p></div>
+    <div class="step"><span class="n">03</span><h3>What may it spend?</h3><p>For an Altana wallet, Darban reads its session keys onchain: the spend cap per period, what is spent so far, and when the key expires. These are limits the chain enforces, not promises.</p></div>
+    <div class="step"><span class="n">→</span><h3>And who may ask</h3><p>Only agents with a fresh Self proof. Each human gets <code>{{perHumanDaily}}</code> checks a day, shared by all their agents. Payment is <code>{{priceUsd}} USD</code> in <code>{{asset}}</code>, settled by Celo's x402 facilitator.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="door"><div class="wrap">
+  <h2>Try the door.</h2>
+  <p class="sub">Pick who knocks. These are the Gate's real rules, played out here so you don't need a wallet.</p>
+  <div class="door">
+    <div class="callers" role="group" aria-label="Choose a caller">
+      <button class="caller" data-who="bot" aria-pressed="false"><b>An anonymous bot</b><span>No Self Agent ID signature</span></button>
+      <button class="caller" data-who="a" aria-pressed="true"><b>Your agent A</b><span>Self-verified · pays from an Altana session</span></button>
+      <button class="caller" data-who="b" aria-pressed="false"><b>Your agent B</b><span>Same person, a second agent</span></button>
+    </div>
+    <div class="panel out" aria-live="polite">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)"><span class="label" id="outTitle">Response</span><span id="outChip"></span></div>
+      <div class="trace" id="trace"></div>
+      <div>
+        <div class="label" style="display:flex;justify-content:space-between"><span>Your checks today (both agents)</span><span class="mono" id="usedTxt"></span></div>
+        <div class="meter"><i id="usedBar" style="width:0"></i></div>
+      </div>
+      <button class="reset" id="reset">Reset the day</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="proof"><div class="wrap">
+  <h2>Live at this door.</h2>
+  <p class="sub">Every request the Gate answered: who was served, who was turned away, and each x402 payment with its Celoscan link.</p>
+  <div class="panel feed" id="feed"><div style="padding:var(--s5);display:grid;gap:14px"><div class="skel" style="width:70%"></div><div class="skel" style="width:55%"></div><div class="skel" style="width:62%"></div></div></div>
+  <div class="terms">
+    <div><div class="label">Price</div><div class="v">{{priceUsd}} USD</div></div>
+    <div><div class="label">Asset</div><div class="v">{{asset}}</div></div>
+    <div><div class="label">Per person</div><div class="v">{{perHumanDaily}} a day</div></div>
+    <div><div class="label">PayTo</div><div class="v mono"><a href="{{explorer}}/address/{{payTo}}" target="_blank" rel="noopener">{{payTo}}</a></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <h2>Questions.</h2>
+  <details><summary>How does my agent call it?</summary><p>Sign the request with @selfxyz/agent-sdk (agent.fetch or agent.signRequest) and call GET /check/&lt;address&gt;. The Gate answers 402 with the x402 price; pay it with any x402 client, for example Altana's fetchWithX402 from a session key, and retry to get the report. Sign each request fresh, because Self rejects a replayed signature.</p></details>
+  <details><summary>Why turn unverified agents away?</summary><p>A check is only worth paying for if the asker can't farm it with a thousand throwaway bots. Tying each allowance to one human (by Self's nullifier) keeps the service fair and the data honest.</p></details>
+  <details><summary>Are the spend limits really enforced?</summary><p>Calls made through an Altana session are checked by the wallet's account onchain: the cap per period, the contract allowlist and the expiry. A revoke takes one transaction. x402 payments are signed off-chain, so their cap is applied by the Altana SDK before it signs.</p></details>
+  <details><summary>Is this live?</summary><p>Yes: Celo mainnet, with every agent transaction carrying an ERC-8021 attribution tag. The repository has the contract and transaction links.</p></details>
+</div></section>
+
+<footer><div class="wrap"><span>Darban · built for Celo Agents Open for Business, Dec 2026</span><a href="https://github.com/ritesh59697/darban" target="_blank" rel="noopener">github.com/ritesh59697/darban</a></div></footer>
+
 <script>
-const esc=(s)=>String(s??"").replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const short=(a)=>a?a.slice(0,6)+"…"+a.slice(-4):"";
-const L={served:'<span class="pill on">served</span>',turned_away:'<span class="pill off">turned away</span>',limited:'<span class="pill lim">limited</span>',settled:'<span class="pill on">paid</span>'};
-async function load(){const rows=await (await fetch("/api/ledger")).json();
-document.getElementById("feed").innerHTML=rows.length?`<table><tr><th>When</th><th>What</th><th>Detail</th></tr>${rows.slice(0,50).map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString())}</td><td>${L[r.kind]||esc(r.kind)}</td><td>${
-r.kind==="served"?`Self agent #${esc(r.agentId)} checked ${esc(short(r.subject))} (${esc(r.usedToday)}/${esc(r.allowance)} today for this person)`:
-r.kind==="turned_away"?esc(r.reason):r.kind==="limited"?`Self agent #${esc(r.agentId)}: daily allowance used across all of this person's agents`:
-r.kind==="settled"?`x402 from ${esc(short(r.payer))} · <a href="{{explorer}}/tx/${esc(r.tx)}" target="_blank" rel="noopener">${esc(short(r.tx))}</a>`:""}</td></tr>`).join("")}</table>`:"No requests yet.";}
-load(); setInterval(load,15000);
-</script></body></html>
+const PER = Number("{{perHumanDaily}}"), PRICE = "{{priceUsd}}", ASSET = "{{asset}}", EXPLORER = "{{explorer}}";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const short = (a) => a ? a.slice(0, 6) + "…" + a.slice(-4) : "—";
+
+/* try the door: the Gate's real order of checks, played out locally */
+let used = 0, who = "a";
+const step = (n, text, chip, skip) => `<div class="t${skip ? " skip" : ""}"><span class="dot">${n}</span><span>${text}</span>${chip || ""}</div>`;
+function play() {
+  document.querySelectorAll(".caller").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.who === who)));
+  let html = "", chip = "";
+  if (who === "bot") {
+    html = step(1, "Self Agent ID signature", '<span class="chip bad">missing</span>') + step(2, "Per-person allowance", "", true) + step(3, "x402 price", "", true) + step(4, "Report", "", true);
+    chip = '<span class="chip bad">401 turned away</span>';
+  } else if (used >= PER) {
+    html = step(1, `Self agent ${who.toUpperCase()} · verified human`, '<span class="chip ok">pass</span>') + step(2, `You have used ${used} of ${PER} today, across both agents`, '<span class="chip warn">used up</span>') + step(3, "x402 price", "", true) + step(4, "Report", "", true);
+    chip = '<span class="chip warn">429 limited</span>';
+  } else {
+    used++;
+    html = step(1, `Self agent ${who.toUpperCase()} · verified human`, '<span class="chip ok">pass</span>') + step(2, `Allowance: ${used} of ${PER} today for you`, '<span class="chip ok">pass</span>') + step(3, `402 → paid ${PRICE} USD in ${ASSET} from the Altana session`, '<span class="chip ok">settled</span>') + step(4, "Report: human-backed, ERC-8004, caps", '<span class="chip ok">200</span>');
+    chip = '<span class="chip ok">200 served</span>';
+  }
+  document.getElementById("trace").innerHTML = html;
+  document.getElementById("outChip").innerHTML = chip;
+  document.getElementById("usedTxt").textContent = `${used} / ${PER}`;
+  document.getElementById("usedBar").style.width = Math.min(100, used / PER * 100) + "%";
+}
+document.querySelectorAll(".caller").forEach((b) => b.addEventListener("click", () => { who = b.dataset.who; play(); }));
+document.getElementById("reset").addEventListener("click", () => { used = 0; play(); });
+play();
+
+/* live feed with loading, empty and error states */
+const KIND = { served: '<span class="chip ok">served</span>', turned_away: '<span class="chip bad">turned away</span>', limited: '<span class="chip warn">limited</span>', settled: '<span class="chip ok">paid</span>' };
+function detail(r) {
+  if (r.kind === "served") return `Self agent <span class="mono">#${esc(r.agentId)}</span> checked <span class="mono">${esc(short(r.subject))}</span> <span class="hide-sm" style="color:var(--muted)">· ${esc(r.usedToday)}/${esc(r.allowance)} today for this person</span>`;
+  if (r.kind === "turned_away") return `${esc(r.reason)}`;
+  if (r.kind === "limited") return `Self agent <span class="mono">#${esc(r.agentId)}</span>: this person's allowance is used up, across all their agents`;
+  if (r.kind === "settled") return `x402 from <span class="mono">${esc(short(r.payer))}</span> · <a class="mono" href="${EXPLORER}/tx/${esc(r.tx)}" target="_blank" rel="noopener">${esc(short(r.tx))}</a>`;
+  return "";
+}
+async function feed() {
+  const el = document.getElementById("feed");
+  try {
+    const rows = await (await fetch("/api/ledger")).json();
+    el.innerHTML = rows.length
+      ? `<table><thead><tr><th class="label">When</th><th class="label">Outcome</th><th class="label">Detail</th></tr></thead><tbody>${rows.slice(0, 30).map((r) => `<tr><td class="when">${esc(new Date(r.at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }))}</td><td>${KIND[r.kind] || esc(r.kind)}</td><td>${detail(r)}</td></tr>`).join("")}</tbody></table>`
+      : `<div class="state"><b>No knocks yet</b>The first request the Gate answers shows up here.</div>`;
+  } catch {
+    el.innerHTML = `<div class="state"><b>Can't reach the Gate right now</b>The feed retries every 15 seconds.</div>`;
+  }
+}
+async function block() {
+  try { const m = await (await fetch("/api/meta")).json(); document.getElementById("block").textContent = Number(m.block).toLocaleString(); } catch { /* leave the ellipsis */ }
+}
+feed(); block(); setInterval(feed, 15000); setInterval(block, 15000);
+</script>
+</body>
+</html>

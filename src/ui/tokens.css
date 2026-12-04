@@ -1,0 +1,47 @@
+/* Darban design tokens: warm editorial. Every colour, radius and font on every screen comes from here. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+:root {
+  --ground: #f3f1eb;
+  --panel: #fbfaf7;
+  --sunk: #ebe8df;
+  --rule: #dcd8cc;
+  --text: #0e0d0b;
+  --muted: #0e0d0b99;
+  --faint: #0e0d0b5c;
+  --accent: #a4532a;          /* brass/copper: the door */
+  --accent-ink: #fbfaf7;
+  --band: #141310;            /* dark band */
+  --band-text: #efece4;
+  --band-muted: #efece48c;
+  --ok: #2f6b3c; --ok-bg: #2f6b3c14;
+  --warn: #8a5a0c; --warn-bg: #8a5a0c17;
+  --bad: #a1301f; --bad-bg: #a1301f12;
+  --r-pill: 999px; --r-panel: 12px; --r-inner: 8px; --r-band: 20px;
+  --shadow-card: 0 1px 10px #0000000d;
+  --shadow-float: 0 8px 30px #00000017;
+  --display: "Bricolage Grotesque", "Instrument Sans", sans-serif;
+  --sans: "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  --max: 1160px; --gutter: 24px;
+}
+@media (max-width: 640px) { :root { --gutter: 16px; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.mono { font-family: var(--mono); font-feature-settings: "tnum"; }
+.label { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-pill); font: 500 11px/1.6 var(--mono); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip.ok { color: var(--ok); background: var(--ok-bg); } .chip.warn { color: var(--warn); background: var(--warn-bg); } .chip.bad { color: var(--bad); background: var(--bad-bg); } .chip.idle { color: var(--muted); background: var(--sunk); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px 0 20px; border-radius: var(--r-pill); border: 1px solid var(--text); background: var(--text); color: var(--panel); font: 500 15px/1 var(--sans); text-decoration: none; cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+.btn .ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--rule); padding: 0 20px; }
+.btn.danger { background: transparent; color: var(--bad); border-color: currentColor; padding: 0 18px; }
+.btn.small { height: 36px; font-size: 14px; padding: 0 16px; }
+.btn:hover { transform: translateY(-1px); } .btn:disabled { opacity: .45; cursor: progress; transform: none; }
+.btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-panel); box-shadow: var(--shadow-card); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

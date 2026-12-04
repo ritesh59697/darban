@@ -4,162 +4,219 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Darban · Owner console</title>
+<link rel="stylesheet" href="/ui/tokens.css" />
 <style>
-  :root {
-    --bg: #f6f5f1; --panel: #ffffff; --ink: #1b1a17; --muted: #6b675e; --line: #e4e1d8;
-    --accent: #2f5d50; --accent-ink: #ffffff; --danger: #a33a2a; --ok: #2f6f3e; --warn: #9a6a12;
-    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #151513; --panel: #1d1c19; --ink: #ecebe6; --muted: #9a968b; --line: #2e2c27; --accent: #7fb8a4; --accent-ink: #10201b; --danger: #e07a68; --ok: #7cc58e; --warn: #e0b45a; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 64px; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px; }
-  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
-  h1 small { color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 8px; }
-  h2 { font-size: 14px; margin: 0 0 12px; color: var(--muted); font-weight: 600; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  nav.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--ground) 82%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  nav.top .wrap { display: flex; align-items: center; gap: var(--s4); height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 500 20px/1 var(--display); letter-spacing: -.02em; }
+  .logo svg { color: var(--accent); }
+  .logo small { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-left: 4px; }
+  .addr { margin-left: auto; display: flex; gap: var(--s2); align-items: center; min-width: 0; }
+  .addr a { font: 13px var(--mono); color: var(--muted); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  main { padding: var(--s6) 0 var(--s9); }
+  h1 { font: 500 clamp(34px, 4.4vw, 52px)/1 var(--display); letter-spacing: -0.03em; margin: 0 0 var(--s2); }
+  .sub { color: var(--muted); margin: 0 0 var(--s6); max-width: 60ch; }
+  .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--s4); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { padding: var(--s5); }
   .wide { grid-column: 1 / -1; }
-  dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; margin: 0; }
-  dt { color: var(--muted); }
-  dd { margin: 0; overflow-wrap: anywhere; }
-  .mono { font-family: var(--mono); font-size: 13px; }
-  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; }
-  .on { color: var(--ok); } .off { color: var(--danger); } .muted { color: var(--muted); }
-  .bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 6px; }
-  .bar > i { display: block; height: 100%; background: var(--accent); }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
-  input[type=text] { flex: 1 1 260px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 13px var(--mono); }
-  input.amt { flex: 0 0 90px; }
-  button { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  button.danger { color: var(--danger); border-color: var(--danger); }
-  button:disabled { opacity: .5; cursor: progress; }
-  label { color: var(--muted); font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
-  pre { margin: 12px 0 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; max-height: 320px; overflow: auto; font: 12px/1.45 var(--mono); white-space: pre-wrap; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  td, th { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; }
-  a { color: var(--accent); }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); margin-bottom: var(--s4); }
+  .head h2 { font: 500 22px/1.2 var(--display); letter-spacing: -.02em; margin: 0; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 0; }
+  .kv dt, .kv dd { padding: 11px 0; border-bottom: 1px solid var(--rule); margin: 0; font-size: 14px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { font: 13px/1.5 var(--mono); text-align: right; overflow-wrap: anywhere; }
+  .kv dt:last-of-type, .kv dd:last-of-type { border-bottom: 0; }
+  .meter { height: 6px; border-radius: var(--r-pill); background: var(--sunk); overflow: hidden; margin-top: 6px; }
+  .meter i { display: block; height: 100%; background: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+  .big { font: 500 34px/1 var(--display); letter-spacing: -.02em; }
+  .bal { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+  .bal .label { margin-bottom: 8px; }
+  .verdict { display: grid; gap: 0; margin-top: var(--s4); border-top: 1px solid var(--rule); }
+  .verdict .r { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+  .verdict .r:last-child { border-bottom: 0; }
+  .field { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  input[type=text] { height: 44px; flex: 1 1 280px; min-width: 0; padding: 0 14px; border: 1px solid var(--rule); border-radius: var(--r-pill); background: var(--ground); color: var(--text); font: 13px var(--mono); }
+  input.amt { flex: 0 0 120px; }
+  .opts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); align-items: center; margin-top: var(--s3); }
+  .opts label { font-size: 14px; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .opts input { accent-color: var(--accent); }
+  .result { margin-top: var(--s4); border-radius: var(--r-inner); background: var(--sunk); padding: var(--s4); font-size: 14px; display: grid; gap: var(--s2); }
+  .result .line { display: flex; justify-content: space-between; gap: var(--s3); align-items: center; flex-wrap: wrap; }
+  .result pre { margin: 0; font: 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; color: var(--muted); }
+  .result.bad { background: var(--bad-bg); }
+  .tx { font: 13px var(--mono); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  td { padding: 11px var(--s3) 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.when { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+  .state { padding: var(--s6) 0; text-align: center; color: var(--muted); font-size: 14px; }
+  .state b { display: block; color: var(--text); font: 500 18px var(--display); margin-bottom: 4px; }
+  .skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--sunk), var(--rule), var(--sunk)); background-size: 200% 100%; animation: sh 1.2s linear infinite; margin: 10px 0; }
+  @keyframes sh { to { background-position: -200% 0; } }
+  .banner { display: none; margin-bottom: var(--s4); padding: 12px 16px; border-radius: var(--r-panel); background: var(--bad-bg); color: var(--bad); font-size: 14px; }
+  @media (max-width: 640px) { .kv { grid-template-columns: 1fr; } .kv dt { border-bottom: 0; padding-bottom: 0; } .kv dd { text-align: left; padding-top: 2px; } .hide-sm { display: none; } .logo small, #net { display: none; } }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Darban <small>owner console</small></h1>
-    <span class="muted mono" id="wallet">loading…</span>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</svg>
+<nav class="top"><div class="wrap">
+  <span class="logo"><svg width="22" height="22"><use href="#i-door"/></svg>Darban<small>owner console</small></span>
+  <div class="addr"><span class="chip idle" id="net">Celo</span><a id="wallet" href="#" target="_blank" rel="noopener">loading…</a></div>
+</div></nav>
+
+<main><div class="wrap">
+  <div class="banner" id="banner" role="alert"></div>
+  <h1>Your agent, on a short leash.</h1>
+  <p class="sub">Grant a session with a cap, an allowlist and an expiry. Your wallet enforces all three onchain. The agent checks every payee at Darban's door before it pays, and you can revoke it with one transaction.</p>
 
   <div class="grid">
-    <section class="card">
-      <h2>Agent session (Altana smart agentic wallet)</h2>
-      <div id="session" class="muted">loading…</div>
-      <div class="row">
-        <button class="primary" id="grant">Grant session</button>
-        <button class="danger" id="revoke">Revoke in one transaction</button>
+    <section class="panel card">
+      <div class="head"><h2>Agent session</h2><span id="sessChip"><span class="chip idle">loading</span></span></div>
+      <div id="session"><div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div><div class="skel" style="width:70%"></div></div>
+      <div class="actions">
+        <button class="btn" id="grant">Grant session <span class="ico"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></button>
+        <button class="btn danger" id="revoke">Revoke in one transaction</button>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Wallet</h2>
-      <dl id="balances"></dl>
-      <h2 style="margin-top:16px">How others see this wallet</h2>
-      <div id="verdict" class="muted"></div>
+    <section class="panel card">
+      <div class="head"><h2>Wallet</h2><span class="label">Altana · EIP-7702</span></div>
+      <div class="bal" id="balances"><div><div class="skel"></div></div><div><div class="skel"></div></div></div>
+      <div class="label" style="margin-top:var(--s5)">How other agents see this wallet</div>
+      <div class="verdict" id="verdict"></div>
     </section>
 
-    <section class="card wide">
-      <h2>Job: check the payee at the door, then pay inside the cap</h2>
-      <div class="row">
-        <input type="text" id="payee" placeholder="0x… payee or counterparty agent" />
-        <input type="text" class="amt" id="usd" value="0.01" />
-        <button class="primary" id="pay">Check &amp; pay</button>
-        <button id="check">Check only</button>
+    <section class="panel card wide">
+      <div class="head"><h2>Job: check the payee, then pay inside the cap</h2></div>
+      <div class="field">
+        <input type="text" id="payee" placeholder="0x… payee or counterparty agent" aria-label="Payee address" spellcheck="false" />
+        <input type="text" class="amt" id="usd" value="0.01" aria-label="Amount in USD" inputmode="decimal" />
+        <button class="btn" id="pay">Check &amp; pay <span class="ico"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></button>
+        <button class="btn ghost" id="check">Check only</button>
       </div>
-      <div class="row">
-        <label><input type="checkbox" id="asB" /> send as Self agent B (same person)</label>
-        <label><input type="checkbox" id="unverified" /> send with no Self proof</label>
-        <button id="offlist">Try a call off the allowlist</button>
+      <div class="opts">
+        <label><input type="checkbox" id="asB" /> Send as Self agent B (same person)</label>
+        <label><input type="checkbox" id="unverified" /> Send with no Self proof</label>
+        <button class="btn ghost small" id="offlist">Try a call off the allowlist</button>
       </div>
-      <pre id="log">Results show here.</pre>
+      <div id="result"></div>
     </section>
 
-    <section class="card wide">
-      <h2>Gate activity (Self Agent ID decides who is served)</h2>
-      <div id="ledger" class="muted">loading…</div>
+    <section class="panel card wide">
+      <div class="head"><h2>At the Gate</h2><a class="label" id="gateLink" href="#" target="_blank" rel="noopener">open the Gate</a></div>
+      <div id="ledger"><div class="skel" style="width:70%"></div><div class="skel" style="width:55%"></div></div>
     </section>
   </div>
-</main>
+</div></main>
+
 <script>
 const $ = (id) => document.getElementById(id);
-const short = (a) => a ? a.slice(0, 6) + "…" + a.slice(-4) : "";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-let explorerBase = "";
+const short = (a) => a ? a.slice(0, 6) + "…" + a.slice(-4) : "—";
+let EXPLORER = "", state = null;
 
 async function api(path, body) {
   const r = await fetch(path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
-  const j = await r.json();
+  const j = await r.json().catch(() => ({ error: r.statusText }));
   if (!r.ok) throw new Error(j.error || r.statusText);
   return j;
 }
-function log(x) { $("log").textContent = typeof x === "string" ? x : JSON.stringify(x, null, 2); }
-async function act(btn, fn) {
-  btn.disabled = true; log("working…");
-  try { log(await fn()); } catch (e) { log("✗ " + e.message); }
-  btn.disabled = false; refresh();
+const txLink = (url) => url ? `<a class="tx" href="${esc(url)}" target="_blank" rel="noopener">${esc(short(url.split("/").pop()))} ↗</a>` : "";
+
+function showResult(kind, title, chip, extra, raw) {
+  $("result").innerHTML = `<div class="result ${kind === "bad" ? "bad" : ""}"><div class="line"><b>${esc(title)}</b>${chip || ""}</div>${extra || ""}${raw ? `<details><summary class="label" style="cursor:pointer">Full response</summary><pre>${esc(JSON.stringify(raw, null, 2))}</pre></details>` : ""}</div>`;
+}
+function describe(r) {
+  if (r.tried) return showResult(r.status === "CONFIRMED" ? "bad" : "ok", r.status === "CONFIRMED" ? "The call went through: check the allowlist" : "Refused: that contract is not on the allowlist", `<span class="chip ${r.status === "CONFIRMED" ? "bad" : "ok"}">${esc(r.status)}${r.statusCode ? " · " + esc(r.statusCode) : ""}</span>`, `<div>${esc(r.tried)} ${txLink(r.tx)}</div>`, r);
+  if (r.granted) return showResult("ok", "Session granted onchain", '<span class="chip ok">granted</span>', `<div>${txLink(r.tx)}</div>`, r);
+  if (r.revoked) return showResult(r.revoked === "revoked" ? "ok" : "bad", r.revoked === "revoked" ? "Session revoked. The agent is stopped." : "Revoke failed", `<span class="chip ${r.revoked === "revoked" ? "ok" : "bad"}">${esc(r.revoked)}</span>`, `<div>${txLink(r.tx)}</div>`, r);
+  if ("paid" in r) {
+    const c = r.check || {};
+    const settle = c.settlement && c.settlement.transaction ? `<div>x402 check paid ${txLink(EXPLORER + "/tx/" + c.settlement.transaction)}</div>` : "";
+    return showResult(r.paid ? "ok" : "bad", r.paid ? `Paid ${r.amount} to ${short(r.payee)}` : `Not paid: ${r.reason || r.status}`, `<span class="chip ${r.paid ? "ok" : "bad"}">${r.paid ? "paid" : "stopped"}</span>`, settle + (r.tx ? `<div>Payout ${txLink(r.tx)}</div>` : ""), r);
+  }
+  if ("status" in r) {
+    const ok = r.status === 200, b = r.body || {};
+    const label = { 200: "served", 401: "turned away", 429: "limited", 402: "payment required" }[r.status] || r.status;
+    const v = b.verdict ? `<div>${esc(b.verdict.summary)}</div>` : b.error ? `<div>${esc(b.error)}</div>` : "";
+    const settle = r.settlement && r.settlement.transaction ? `<div>x402 paid ${txLink(EXPLORER + "/tx/" + r.settlement.transaction)}</div>` : "";
+    return showResult(ok ? "ok" : "bad", `Gate answered ${r.status}`, `<span class="chip ${ok ? "ok" : r.status === 429 ? "warn" : "bad"}">${esc(label)}</span>`, v + settle, r);
+  }
+  showResult("ok", "Done", "", "", r);
+}
+async function run(btn, fn) {
+  document.querySelectorAll("button").forEach((b) => b.disabled = true);
+  const label = btn.innerHTML; btn.innerHTML = "Working…";
+  $("result").innerHTML = `<div class="result"><div class="skel" style="width:60%"></div><div class="skel" style="width:40%"></div></div>`;
+  try { describe(await fn()); } catch (e) { showResult("bad", "Something went wrong", '<span class="chip bad">error</span>', `<div>${esc(e.message)}</div>`); }
+  btn.innerHTML = label; document.querySelectorAll("button").forEach((b) => b.disabled = false); refresh();
 }
 
 function renderSession(s) {
-  const on = (s.onchain.altana.sessions || []).find((x) => x.active);
   const mine = s.agentSession;
-  if (!mine) { $("session").innerHTML = "No session granted yet. The agent can do nothing."; return; }
-  const live = (s.onchain.altana.sessions || []).length > 0 && on;
-  const cap = on && on.caps[0];
-  const used = cap ? Number(cap.spentThisPeriod) : 0, lim = cap ? Number(cap.limit) : Number(mine.caps[0]?.limit || 0);
-  $("session").innerHTML = `
-    <dl>
-      <dt>Status</dt><dd>${live ? '<span class="pill on">active</span>' : '<span class="pill off">revoked or expired</span>'}</dd>
-      <dt>Session key</dt><dd class="mono">${esc(short(mine.publicKey))}</dd>
-      <dt>Spend cap</dt><dd>${esc(lim)} ${esc(s.asset.symbol)} per ${esc(mine.caps[0]?.period)}${cap ? ` · ${esc(used)} spent` : ""}
-        <div class="bar"><i style="width:${lim ? Math.min(100, (used / lim) * 100) : 0}%"></i></div></dd>
-      <dt>Allowlist</dt><dd class="mono">${mine.allowlist.map((a) => esc(a === s.asset.address ? s.asset.symbol + " " + short(a) : short(a))).join("<br>")}</dd>
-      <dt>Expires</dt><dd>${esc(new Date(mine.expiry).toLocaleString())}</dd>
-      <dt>Granted</dt><dd>${mine.grantTx ? `<a href="${esc(mine.grantTx)}" target="_blank" rel="noopener">transaction</a>` : "—"}</dd>
-    </dl>`;
+  const live = (s.onchain.altana.sessions || []).find((x) => x.active);
+  $("revoke").style.display = mine && live ? "" : "none";
+  $("grant").style.display = mine && live ? "none" : "";
+  if (!mine) {
+    $("sessChip").innerHTML = '<span class="chip idle">none</span>';
+    $("session").innerHTML = `<div class="state"><b>No session yet</b>Until you grant one, the agent cannot move a cent.</div>`;
+    return;
+  }
+  $("sessChip").innerHTML = live ? '<span class="chip ok">active</span>' : '<span class="chip bad">revoked</span>';
+  const cap = live && live.caps[0], limit = Number(cap ? cap.limit : mine.caps[0]?.limit || 0), spent = Number(cap ? cap.spentThisPeriod : 0);
+  const exp = new Date(mine.expiry), left = exp - Date.now();
+  const leftTxt = left > 0 ? `${Math.floor(left / 3.6e6)}h ${Math.floor(left % 3.6e6 / 6e4)}m left` : "expired";
+  $("session").innerHTML = `<dl class="kv">
+    <dt>Session key</dt><dd>${esc(short(mine.publicKey))}</dd>
+    <dt>Spend cap</dt><dd>${esc(spent)} of ${esc(limit)} ${esc(s.asset.symbol)} this ${esc(mine.caps[0]?.period)}<div class="meter"><i style="width:${limit ? Math.min(100, spent / limit * 100) : 0}%"></i></div></dd>
+    <dt>Allowlist</dt><dd>${mine.allowlist.map((a) => a.toLowerCase() === s.asset.address.toLowerCase() ? `${esc(s.asset.symbol)} ${esc(short(a))}` : esc(short(a))).join("<br>")}</dd>
+    <dt>Expires</dt><dd>${esc(exp.toLocaleString([], { dateStyle: "medium", timeStyle: "short" }))} · ${esc(leftTxt)}</dd>
+    <dt>Granted in</dt><dd>${txLink(mine.grantTx) || "—"}</dd>
+  </dl>`;
 }
-
-function renderLedger(rows) {
-  if (!rows.length) { $("ledger").textContent = "No requests yet."; return; }
-  const label = { served: '<span class="pill on">served</span>', turned_away: '<span class="pill off">turned away</span>', limited: '<span class="pill" style="color:var(--warn)">limited</span>', settled: '<span class="pill on">paid</span>' };
-  $("ledger").innerHTML = `<table><tr><th>When</th><th>What</th><th>Detail</th></tr>${rows.slice(0, 40).map((r) => `
-    <tr><td class="mono">${esc(new Date(r.at).toLocaleTimeString())}</td><td>${label[r.kind] || esc(r.kind)}</td><td>${
-      r.kind === "served" ? `Self agent #${esc(r.agentId)} checked ${esc(short(r.subject))} · ${esc(r.usedToday)}/${esc(r.allowance)} today for this person` :
-      r.kind === "turned_away" ? `${esc(r.reason)}${r.claimed ? " · claimed " + esc(short(r.claimed)) : ""}` :
-      r.kind === "limited" ? `Self agent #${esc(r.agentId)}: this person's ${esc(r.allowance)} checks for today are used, across all their agents` :
-      r.kind === "settled" ? `x402 from ${esc(short(r.payer))} · <a href="${esc(explorerBase)}/tx/${esc(r.tx)}" target="_blank" rel="noopener">${esc(short(r.tx))}</a>` : ""
-    }</td></tr>`).join("")}</table>`;
+function renderLedger(rows, gate) {
+  $("gateLink").href = gate;
+  if (!rows.length) { $("ledger").innerHTML = `<div class="state"><b>No knocks yet</b>Run a check above and it shows up here.</div>`; return; }
+  const K = { served: '<span class="chip ok">served</span>', turned_away: '<span class="chip bad">turned away</span>', limited: '<span class="chip warn">limited</span>', settled: '<span class="chip ok">paid</span>' };
+  $("ledger").innerHTML = `<table><thead><tr><th class="label">When</th><th class="label">Outcome</th><th class="label">Detail</th></tr></thead><tbody>${rows.slice(0, 25).map((r) => `<tr><td class="when">${esc(new Date(r.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }))}</td><td>${K[r.kind] || esc(r.kind)}</td><td>${
+    r.kind === "served" ? `Self agent <span class="mono">#${esc(r.agentId)}</span> checked <span class="mono">${esc(short(r.subject))}</span><span class="hide-sm" style="color:var(--muted)"> · ${esc(r.usedToday)}/${esc(r.allowance)} today</span>` :
+    r.kind === "turned_away" ? esc(r.reason) :
+    r.kind === "limited" ? `Self agent <span class="mono">#${esc(r.agentId)}</span>: allowance used up across this person's agents` :
+    r.kind === "settled" ? `x402 from <span class="mono">${esc(short(r.payer))}</span> ${txLink(EXPLORER + "/tx/" + r.tx)}` : ""}</td></tr>`).join("")}</tbody></table>`;
 }
-
 async function refresh() {
   try {
-    const s = await api("/api/state");
-    explorerBase = (s.agentSession?.grantTx || "https://celoscan.io/tx/x").replace(/\/tx\/.*$/, "");
-    $("wallet").textContent = s.wallet;
-    $("balances").innerHTML = Object.entries(s.balances).map(([k, v]) => `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}</dd>`).join("");
-    $("verdict").textContent = s.onchain.verdict.summary;
-    renderSession(s); renderLedger(s.ledger || []);
-  } catch (e) { $("session").textContent = "✗ " + e.message; }
+    const s = await api("/api/state"); state = s;
+    EXPLORER = s.explorer;
+    $("banner").style.display = "none";
+    $("wallet").textContent = s.wallet; $("wallet").href = `${EXPLORER}/address/${s.wallet}`;
+    $("net").textContent = `Celo · ${s.chainId}`;
+    $("balances").innerHTML = Object.entries(s.balances).map(([k, v]) => `<div><div class="label">${esc(k)}</div><div class="big mono" style="font-family:var(--display)">${esc(Number(v).toLocaleString(undefined, { maximumFractionDigits: 4 }))}</div></div>`).join("");
+    const v = s.onchain.verdict;
+    $("verdict").innerHTML = [
+      ["A verified human stands behind it", v.humanBacked, "Self", "none"],
+      ["Registered agent identity", v.hasAgentIdentity, "ERC-8004", "none"],
+      ["Acting under an onchain spend cap", v.spendIsCapped, "capped", "no cap"],
+    ].map(([t, ok, y, n]) => `<div class="r"><span>${t}</span><span class="chip ${ok ? "ok" : "idle"}">${ok ? y : n}</span></div>`).join("");
+    renderSession(s); renderLedger(s.ledger || [], s.gate);
+  } catch (e) {
+    $("banner").textContent = `Can't read the wallet right now: ${e.message}. Retrying every 15 seconds.`;
+    $("banner").style.display = "block";
+  }
 }
-
 const opts = () => ({ as: $("asB").checked ? "B" : "A", unverified: String($("unverified").checked) });
-$("grant").onclick = (e) => act(e.target, () => api("/api/grant", {}));
-$("revoke").onclick = (e) => { if (confirm("Revoke the agent's session? Its next action will fail.")) act(e.target, () => api("/api/revoke", {})); };
-$("offlist").onclick = (e) => act(e.target, () => api("/api/offlist", {}));
-$("check").onclick = (e) => act(e.target, () => api("/api/check", { address: $("payee").value.trim(), ...opts() }));
-$("pay").onclick = (e) => act(e.target, () => api("/api/pay", { address: $("payee").value.trim(), usd: $("usd").value.trim(), ...opts() }));
+const need = () => { const a = $("payee").value.trim(); if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { showResult("bad", "Enter a 0x address (40 hex characters)", '<span class="chip bad">check input</span>'); return null; } return a; };
+$("grant").onclick = (e) => run(e.currentTarget, () => api("/api/grant", {}));
+$("revoke").onclick = (e) => { if (confirm("Revoke the agent's session? Its next action will fail.")) run(e.currentTarget, () => api("/api/revoke", {})); };
+$("offlist").onclick = (e) => run(e.currentTarget, () => api("/api/offlist", {}));
+$("check").onclick = (e) => { const a = need(); if (a) run(e.currentTarget, () => api("/api/check", { address: a, ...opts() })); };
+$("pay").onclick = (e) => { const a = need(); if (a) run(e.currentTarget, () => api("/api/pay", { address: a, usd: $("usd").value.trim(), ...opts() })); };
 refresh(); setInterval(refresh, 15000);
 </script>
 </body>
