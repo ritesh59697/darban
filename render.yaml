@@ -13,6 +13,8 @@ services:
         sync: false
       - key: SELLER_PAY_TO
         sync: false
+      - key: GATE_PUBLIC_URL
+        sync: false
       - key: APP_CODE
         value: darban
       - key: CHAIN_ID
