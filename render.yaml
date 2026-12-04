@@ -1,0 +1,37 @@
+# One-click deploy of the Darban Gate (Render Blueprint). Secrets are entered in the Render dashboard.
+services:
+  - type: web
+    name: darban-gate
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npx tsx src/gate/server.ts
+    envVars:
+      - key: ATTRIBUTION_CODE
+        sync: false
+      - key: X402_API_KEY
+        sync: false
+      - key: SELLER_PAY_TO
+        sync: false
+      - key: APP_CODE
+        value: darban
+      - key: REPO_SLUG
+        value: ritesh59697/darban
+      - key: CHAIN_ID
+        value: "42220"
+      - key: RPC_URL
+        value: https://forno.celo.org
+      - key: X402_FACILITATOR_URL
+        value: https://api.x402.celo.org
+      - key: X402_ASSET
+        value: USDT
+      - key: PRICE_USD
+        value: "0.01"
+      - key: PER_HUMAN_DAILY_CALLS
+        value: "20"
+      - key: GATE_PORT
+        value: "10000"
+      - key: SELF_NETWORK
+        value: mainnet
+      - key: SELF_API_URL
+        value: https://agent-api.self.xyz

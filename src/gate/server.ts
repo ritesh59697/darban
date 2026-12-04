@@ -17,7 +17,10 @@ import { renderDashboard } from "./dashboard.js";
 
 const { network, asset } = await facilitatorAsset();
 const price = usdToUnits(env("PRICE_USD"), asset.decimals);
-const payTo = privateKeyToAccount(env("SELLER_PRIVATE_KEY") as `0x${string}`).address;
+// PayTo is just an address; the Gate never needs the seller's key when SELLER_PAY_TO is set.
+const payTo = env("SELLER_PAY_TO", { optional: true })
+  ? getAddress(env("SELLER_PAY_TO"))
+  : privateKeyToAccount(env("SELLER_PRIVATE_KEY") as `0x${string}`).address;
 const perHumanDaily = num("PER_HUMAN_DAILY_CALLS");
 const appCodes = attributionCodes();
 
@@ -102,4 +105,4 @@ app.get("/check/:address", async (req, res) => {
 app.get("/api/ledger", (_req, res) => res.json(entries(200)));
 app.get("/", (_req, res) => res.type("html").send(renderDashboard({ payTo, asset: asset.symbol, priceUsd: env("PRICE_USD"), perHumanDaily, chainId: env("CHAIN_ID"), explorer: chain().blockExplorers!.default.url })));
 
-app.listen(num("GATE_PORT"), () => console.log(`Darban Gate on :${env("GATE_PORT")} · ${env("PRICE_USD")} USD in ${asset.symbol} per check · payTo ${payTo}`));
+app.listen(Number(process.env.PORT ?? num("GATE_PORT")), () => console.log(`Darban Gate on :${env("GATE_PORT")} · ${env("PRICE_USD")} USD in ${asset.symbol} per check · payTo ${payTo}`));
