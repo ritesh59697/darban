@@ -2,7 +2,7 @@
 
 - Event: https://www.loops.house/agents-open-for-business
 - **Submissions close Mon Dec 7, 09:00 GMT (14:30 IST).** Winners Fri Dec 11.
-- Repo: https://github.com/ritesh59697/darban (public; do NOT rename — the tag is derived from the slug)
+- Repo: https://github.com/ritesh59697/darban (public)
 - Tracks: **Altana Smart Agentic Wallets** ($750/$250 + XP) and **Self Agent ID: Verified Agent Payments** ($700/$300)
 
 ## Pitch
@@ -43,13 +43,15 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
 
 ## Notes
 - Altana relay rejects the Ethereum `provisionAlso` leg for Celo wallets ("price unavailable for asset eth"); we provision on Celo only (`ALTANA_PROVISION_ALSO=false`). Drafted as Altana product review (ALTANA_REVIEW.md, 5,000 XP if selected).
-- Expected Loops tag if derived from repo: `celo_7e0a3daff33f` (startup check refuses a mismatch).
+- Loops House tag (issued Dec 4 at enrollment): `celo_8601b1d6feb2`, in `.env` as `ATTRIBUTION_CODE`. Not repo-derived; joining a team changes it. Score is tied to ONE agent wallet for the whole event: `0x9F3E…AB44`, entered at submission or via the playground "Add wallet". ERC-8004 identity must come from that same wallet (Altana auto-registers it).
+- `npm run tag:check` proves offline that our calls carry `altana,darban,celo_8601b1d6feb2` (Altana encodes, Celo lib decodes): passed Dec 4. After the first mainnet tx, confirm with `verifyTx`.
 - Gate hosting: render.yaml blueprint (needs only X402_API_KEY, ATTRIBUTION_CODE, SELLER_PAY_TO). Fallback: `cloudflared tunnel --url http://localhost:8787`.
 - Not yet proven end to end: Altana session paying the Celo facilitator over EIP-3009 USD₮ via ERC-1271 — first mainnet run will tell; fallback is USDC (`X402_ASSET=USDC`).
 
 ## Status
 - [x] Requirements read, name picked, repo created, keys generated (Dec 4)
-- [ ] User: enroll, tag, x402 key, faucets, Self scans
+- [x] User enrolled; tag in env and checked offline (Dec 4)
+- [ ] User: x402 key, faucets to `0x9F3E7884eCC3FE2a27AC75d7dcD2940af31DAB44`, Self scans
 - [x] Gate + agent + console built (Dec 4); Gate 401s unsigned agents locally; check verified against a real mainnet Self agent (#231)
 - [ ] Mainnet: first tagged tx verified, session grant, x402 payment, revoke
 - [ ] Outside user job

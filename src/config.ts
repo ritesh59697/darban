@@ -1,6 +1,5 @@
 // All runtime values come from env or live endpoints. Nothing about chains, tokens or prices is baked in.
 import "dotenv/config";
-import { codeFromRepo } from "@celo/attribution-tags";
 
 export function env(name: string, opts: { optional?: boolean } = {}): string {
   const v = process.env[name]?.trim();
@@ -13,12 +12,14 @@ export const num = (name: string) => {
   return n;
 };
 
-/** Attribution codes for every tx: our own app code plus the Loops House code, which must match the repo. */
+/**
+ * Attribution codes for every tx: our own app code plus the code Loops House issued at enrollment.
+ * The issued code is read from env as given (it is not derived from the repo, and changes if the team changes).
+ */
 export function attributionCodes(): string[] {
   const issued = env("ATTRIBUTION_CODE");
-  const derived = codeFromRepo(env("REPO_SLUG"));
-  if (issued !== derived) {
-    throw new Error(`ATTRIBUTION_CODE ${issued} does not match ${env("REPO_SLUG")} (expected ${derived}). Untagged txs can never be credited.`);
+  if (!/^[a-z0-9_]{1,32}$/.test(issued)) {
+    throw new Error(`ATTRIBUTION_CODE "${issued}" is not a valid ERC-8021 code. Copy it from the Loops House project page.`);
   }
   return [env("APP_CODE"), issued];
 }

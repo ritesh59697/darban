@@ -9,7 +9,8 @@
     "gate": "tsx src/gate/server.ts",
     "console": "tsx src/console/server.ts",
     "agent": "tsx src/agent/cli.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "tag:check": "tsx scripts/check-tag.ts"
   },
   "engines": {
     "node": ">=22"
