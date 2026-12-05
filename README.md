@@ -66,8 +66,8 @@ Every call the agent sends through `execute` carries the ERC-8021 attribution ta
 ```
 
 **Self Agent ID decides who is served.**
-- [`src/gate/server.ts#L29`](src/gate/server.ts#L29) builds the `SelfAgentVerifier`.
-- [`#L89`](src/gate/server.ts#L89) puts it in front of every paid route, ahead of the x402 paywall ([`#L90`](src/gate/server.ts#L90)). An agent with no verified human behind it gets `401` and is never shown a price.
+- [`src/gate/server.ts#L31`](src/gate/server.ts#L31) builds the `SelfAgentVerifier`.
+- [`#L91`](src/gate/server.ts#L91) puts it in front of every paid route, ahead of the x402 paywall ([`#L92`](src/gate/server.ts#L92)). An agent with no verified human behind it gets `401` and is never shown a price.
 - The per-person allowance ([`#L38`](src/gate/server.ts#L38)) is counted by Self's human nullifier, so two agents of the same person share one limit.
 
 **Altana enforces what the agent can do.** The session is granted at [`src/agent/actions.ts#L54-L59`](src/agent/actions.ts#L54-L59):
