@@ -25,5 +25,6 @@ app.post("/api/send", wrap((b) => act.send(b.address, b.usd)));
 app.post("/api/check", wrap((b) => act.check(b.address, { as: b.as as "A" | "B", unverified: b.unverified === "true" })));
 app.post("/api/pay", wrap((b) => act.pay(b.address, b.usd, { as: b.as as "A" | "B" })));
 app.use("/ui", express.static(fileURLToPath(new URL("../ui", import.meta.url))));
+app.get("/favicon.ico", (_req, res) => res.redirect(301, "/ui/favicon.svg"));
 app.get("/", (_req, res) => res.type("html").send(readFileSync(new URL("./console.html", import.meta.url), "utf8")));
 app.listen(num("CONSOLE_PORT"), "127.0.0.1", () => console.log(`Owner console: http://127.0.0.1:${env("CONSOLE_PORT")}`));

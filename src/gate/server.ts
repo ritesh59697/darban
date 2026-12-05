@@ -105,6 +105,7 @@ app.get("/check/:address", async (req, res) => {
 });
 
 app.use("/ui", express.static(fileURLToPath(new URL("../ui", import.meta.url))));
+app.get("/favicon.ico", (_req, res) => res.redirect(301, "/ui/favicon.svg"));
 app.get("/api/meta", async (_req, res) => res.json({ chainId: env("CHAIN_ID"), block: (await publicClient().getBlockNumber()).toString() }));
 app.get("/api/ledger", (_req, res) => res.json(entries(200)));
 // Outside-user flow: a public page where anyone runs one job from their own passkey wallet (src/web/try.ts).
