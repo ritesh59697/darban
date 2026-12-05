@@ -52,7 +52,7 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
 ## Status
 - [x] Requirements read, name picked, repo created, keys generated (Dec 4)
 - [x] User enrolled; tag in env and checked offline (Dec 4)
-- [ ] User: x402 key, faucets to `0x9F3E7884eCC3FE2a27AC75d7dcD2940af31DAB44`, Self scans
+- [x] User: x402 key, faucets to `0x9F3E7884eCC3FE2a27AC75d7dcD2940af31DAB44`, Self scans
 - [x] Gate + agent + console built (Dec 4); Gate 401s unsigned agents locally; check verified against a real mainnet Self agent (#231)
 - [x] Funded Dec 4 (25 CELO, 1.1 USD₮). Session grant tx 0xe3ce56d0… and ERC-8004 agentId 10249 (tx 0xfa5d7fa6…)
 - [x] First tagged execute tx: 0.01 USD₮ to PayTo, 0x5f3403b1fe046c7c88c0bd99fdf17ee80261932a6b5d58bc62af472fe0398408 — Celo `verifyTx` reads altana,darban,celo_8601b1d6feb2, sender = agent wallet (Dec 4)
@@ -65,7 +65,7 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
   - offlist: refused before send by SDK/relay (no tx)
   - revoke 0x295e40cd… (untagged admin tx, fee 0.00497 USD₮); after it: execute fails "key unknown", x402 fails (ERC-1271 checker gone), Keystore sessions = []
   - Balances after: 6.24 CELO, 0.98 USD₮. To demo again: `npm run agent -- grant` — costs another KeyStore registration (~10.5 CELO, ≈$0.50) per new session key (see correction below)
-- [ ] Register PayTo 0x0714…DcB7 with Loops House (playground) if not yet
+- [x] PayTo 0x0714…DcB7 registered in the submission's x402 PayTo field (Dec 5)
 - [x] Outside-user flow built Dec 4: /try (passkey Altana wallet in browser, browser-held session key, browser payee check, tagged payout, revoke from chain, send-back) + /guide (docs/USER-GUIDE.md). Tested without funds: page boots, payee check (verified/unverified), onchain key list, grant quote (needs ≈20.9 CELO one-time), tag read-back, no-session error, 375px no overflow. NOT tested: browser passkey creation, a funded grant/pay/revoke from a passkey wallet (needs a real user's funds; we must not fund it).
 - [x] Hosted Dec 4 on Render (blueprint `darban`, service darban-gate, free plan, sleeps when idle): https://darban-gate.onrender.com — /, /try, /guide, /api/config all 200; unsigned /check → 401; /try boots and runs the payee check live. GATE_PUBLIC_URL set there.
 - [x] ERC-8004 agent 10249 endpoint updated to https://darban-gate.onrender.com (tx 0xa2ef7c8800f6062ba0cbb13476dd8f3944a6e704fe41fa5af3cc3edbae239bf1, Dec 4; `npm run agent:uri -- 10249`)
