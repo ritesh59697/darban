@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../src/ui/tokens.css">
+<style>
+  html,body{margin:0;width:1280px;height:640px;overflow:hidden}
+  body{background:var(--band);color:var(--band-text);font-family:var(--sans);display:flex;flex-direction:column;justify-content:space-between;padding:72px 88px;box-sizing:border-box;position:relative}
+  .mark{display:flex;align-items:center;gap:18px;font:500 40px/1 var(--display);letter-spacing:-.02em}
+  .tile{width:64px;height:64px;border-radius:14px;background:var(--accent);display:grid;place-items:center}
+  h1{font:500 76px/1.02 var(--display);letter-spacing:-.035em;margin:0;max-width:960px}
+  h1 em{font-style:normal;color:#d98a5c}
+  .checks{display:flex;gap:14px;flex-wrap:wrap}
+  .checks span{display:flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid #efece42e;border-radius:999px;font-size:22px;color:var(--band-text)}
+  .checks svg{color:#d98a5c}
+  .foot{display:flex;justify-content:space-between;align-items:center;font:400 22px/1 var(--mono);color:var(--band-muted)}
+  .door{position:absolute;right:-60px;top:40px;width:560px;height:560px;color:#efece40d}
+</style></head><body>
+<svg class="door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg>
+<div class="mark"><div class="tile"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fbfaf7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg></div>Darban</div>
+<h1>Know who your agent<br>is <em>paying</em>, before it pays.</h1>
+<div class="checks">
+  <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Verified human · Self Agent ID</span>
+  <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Identity · ERC-8004</span>
+  <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Onchain caps · Altana</span>
+</div>
+<div class="foot"><span>1¢ per check · x402 on Celo</span><span>darban-gate.onrender.com</span></div>
+</body></html>
