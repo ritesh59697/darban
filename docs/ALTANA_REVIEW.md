@@ -13,7 +13,7 @@ Wallet: 0x9F3E7884eCC3FE2a27AC75d7dcD2940af31DAB44 (ERC-8004 #10249)
 
 **What happened:** fetchWithX402 sends `init`, gets the 402, then retries with `{ ...init, headers + X-PAYMENT }`. The same one-time signature goes out twice, so the seller rejects the paid retry as a replay (401). There is no option to rebuild headers per attempt or pass a custom fetch: `x402.js` calls the global `fetch` directly.
 
-**Reproduce** (spends nothing: a throwaway key that was never granted, so the facilitator refuses settlement): [`scripts/repro-x402-retry-headers.ts`](scripts/repro-x402-retry-headers.ts)
+**Reproduce** (spends nothing: a throwaway key that was never granted, so the facilitator refuses settlement): [`scripts/repro-x402-retry-headers.ts`](../scripts/repro-x402-retry-headers.ts)
 ```
 npx tsx scripts/repro-x402-retry-headers.ts
 attempt 1: paid=false x-request-signature=sig-1796435890408

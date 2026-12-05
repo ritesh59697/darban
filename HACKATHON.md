@@ -42,7 +42,7 @@ General: Celo mainnet only; attribution tag in every counted tx; x402 sellers re
 - Gate PayTo: `0x0714e53EC8680C61A6c06f77aD7877320743DcB7`
 
 ## Notes
-- Altana relay rejects the Ethereum `provisionAlso` leg for Celo wallets ("price unavailable for asset eth"); we provision on Celo only (`ALTANA_PROVISION_ALSO=false`). Drafted as Altana product review (ALTANA_REVIEW.md, 5,000 XP if selected).
+- Altana relay rejects the Ethereum `provisionAlso` leg for Celo wallets ("price unavailable for asset eth"); we provision on Celo only (`ALTANA_PROVISION_ALSO=false`). Drafted as Altana product review (docs/ALTANA_REVIEW.md, 5,000 XP if selected).
 - Loops House tag (issued Dec 4 at enrollment): `celo_8601b1d6feb2`, in `.env` as `ATTRIBUTION_CODE`. Not repo-derived; joining a team changes it. Score is tied to ONE agent wallet for the whole event: `0x9F3E…AB44`, entered at submission or via the playground "Add wallet". ERC-8004 identity must come from that same wallet (Altana auto-registers it).
 - `npm run tag:check` proves offline that our calls carry `altana,darban,celo_8601b1d6feb2` (Altana encodes, Celo lib decodes): passed Dec 4. 
 - Dec 4 finding: grant and ERC-8004 registration txs carry NO tag (`npm run tag:verify` → none). Altana SDK 1.2.0 tags only `execute` (client.js passes `attribution` to execute/quoteExecute only). So count on execute txs (pay, offlist); admin txs won't count. Altana KeyStore one-time registration fee ≈ $0.50 in CELO (+10%), ~20.8 CELO at Dec 4 price.
