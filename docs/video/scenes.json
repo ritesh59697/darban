@@ -3,8 +3,9 @@
   "scenes": [
     {
       "id": "title",
-      "voice": "Darban. A doorkeeper for agent payments on Celo. Before an agent pays anyone, it asks who is really on the other side.",
-      "caption": ""
+      "voice": "Darban. Before an agent pays anyone, it checks who is on the other side.",
+      "caption": "",
+      "trimToVoice": true
     },
     {
       "id": "problem",

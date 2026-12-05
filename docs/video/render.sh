@@ -20,6 +20,15 @@ LIMIT="$(cfg c.demoDailyLimit)"
 PY="${KOKORO_PYTHON:-$HERE/.venv/bin/python}"
 mkdir -p "$OUT_DIR/audio"
 
+# MERGE_ONLY=1: re-voice and re-cut the last recording (out/screen.webm, out/timeline.json). No browser, no transactions.
+if [ "${MERGE_ONLY:-}" = "1" ]; then
+  [ -s "$OUT_DIR/screen.webm" ] && [ -s "$OUT_DIR/timeline.json" ] || { echo "No recording in $OUT_DIR; run without MERGE_ONLY first" >&2; exit 1; }
+  "$PY" voice.py 2>&1 | grep -vE "Warning|warn\(|super\(\).__init__|WeightNorm" || true
+  node merge.mjs
+  ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT_FILE" | xargs printf "Wrote $OUT_FILE (%.1fs)\n"
+  exit 0
+fi
+
 # Demo payees from .env (addresses only are printed): Self agent A (a verified human) and the Gate's PayTo (neither).
 read -r PAYEE_VERIFIED PAYEE_UNVERIFIED < <(cd "$REPO_ROOT" && npx tsx -e '
   import "dotenv/config"; import { privateKeyToAccount } from "viem/accounts";

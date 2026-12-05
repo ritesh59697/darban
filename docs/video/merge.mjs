@@ -1,5 +1,6 @@
 // Cuts the pre-roll, speeds up the marked chain-confirmation waits, lays each scene's narration at its (remapped)
 // start, scales to the output size and writes H.264/AAC. Adapted from the Sluice demo pipeline.
+// Time outside every segment (a trimmed scene's tail) is dropped.
 // A fast-forward is only compressed as far as its scene can still hold its narration (lead + voice + tail).
 // Inputs (env, set by render.sh): OUT_DIR, OUT_FILE, OUT_W, OUT_H, FPS, LEAD_MS, TAIL_MS, LOUDNESS_LUFS, FF_TARGET_S.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -10,6 +11,8 @@ const env = (k) => { if (!process.env[k]) throw new Error(`Set ${k}`); return pr
 const OUT = env("OUT_DIR");
 const timeline = JSON.parse(readFileSync(join(OUT, "timeline.json"), "utf8"));
 const durations = JSON.parse(readFileSync(join(OUT, "audio", "durations.json"), "utf8"));
+// Scenes marked "trimToVoice" in scenes.json (static ones, e.g. the title card) are cut to lead + voice + tail.
+const trimIds = new Set(JSON.parse(readFileSync(new URL("./scenes.json", import.meta.url), "utf8")).scenes.filter((s) => s.trimToVoice).map((s) => s.id));
 const lead = Number(env("LEAD_MS")) / 1000, tail = Number(env("TAIL_MS")) / 1000, ffTarget = Number(env("FF_TARGET_S"));
 const t0 = timeline[0].start, end = timeline.at(-1).end;
 
@@ -29,7 +32,9 @@ for (const s of timeline) {
     segs.push({ a, b, k });
     cursor = b;
   }
-  if (s.end > cursor) { segs.push({ a: cursor, b: s.end, k: 1 }); cursor = s.end; }
+  const keepEnd = trimIds.has(s.id) && !s.ff.length ? Math.min(s.end, s.start + lead + durations[s.id] + tail) : s.end;
+  if (keepEnd > cursor) segs.push({ a: cursor, b: keepEnd, k: 1 });
+  cursor = Math.max(cursor, s.end);
 }
 const map = (t) => { let o = 0; for (const g of segs) { if (t <= g.a) break; o += (Math.min(t, g.b) - g.a) / g.k; } return o; };
 const outLen = map(end);
