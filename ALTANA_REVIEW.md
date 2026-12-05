@@ -1,5 +1,7 @@
 # Altana SDK review (Altana Builders Telegram → "SDK - Bug Report"; then paste the message link into the Loops House submission)
 
+Posted Dec 5, logged as https://github.com/altananetwork/altana-sdk/issues/189 (link in the submission).
+
 Earlier draft (Celo wallet creation failing on the Ethereum `provisionAlso` leg) dropped: already filed as altana-sdk #185 and #186.
 
 SDK review: fetchWithX402 can't re-sign request auth on the paid retry
