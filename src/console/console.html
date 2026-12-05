@@ -58,6 +58,7 @@
   .skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--sunk), var(--rule), var(--sunk)); background-size: 200% 100%; animation: sh 1.2s linear infinite; margin: 10px 0; }
   @keyframes sh { to { background-position: -200% 0; } }
   .banner { display: none; margin-bottom: var(--s4); padding: 12px 16px; border-radius: var(--r-panel); background: var(--bad-bg); color: var(--bad); font-size: 14px; }
+  @media (max-width: 640px) { .card { padding: var(--s4); } .actions .btn:not(.small) { flex: 1 1 100%; justify-content: center; } input.amt { flex: 1 1 0; } }
   @media (max-width: 640px) { .kv { grid-template-columns: 1fr; } .kv dt { border-bottom: 0; padding-bottom: 0; } .kv dd { text-align: left; padding-top: 2px; } .hide-sm { display: none; } .logo small, #net { display: none; } }
 </style>
 </head>

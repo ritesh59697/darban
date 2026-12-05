@@ -25,7 +25,7 @@
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
   --max: 1160px; --gutter: 24px;
 }
-@media (max-width: 640px) { :root { --gutter: 16px; } }
+@media (max-width: 640px) { :root { --gutter: 16px; --s7: 40px; --s8: 56px; --s9: 72px; } }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--text); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }

@@ -25,14 +25,32 @@
   article blockquote p { margin: 0; }
   article table { width: 100%; border-collapse: collapse; font-size: 14px; margin: var(--s3) 0; display: block; overflow-x: auto; }
   article th, article td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  @media (max-width: 640px) {
+    article { padding-top: var(--s5); }
+    article table, article tbody, article tr, article td { display: block; width: 100%; }
+    article thead { display: none; }
+    article tr { padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+    article td { border: 0; padding: 3px 0; }
+    article td:first-child { font-weight: 500; padding-bottom: 6px; }
+    article td[data-label]:not(:first-child) { position: relative; padding-left: 7.5em; }
+    article td[data-label]:not(:first-child)::before { content: attr(data-label); position: absolute; left: 0; top: 3px; width: 7em; font: 500 11px/2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    article td:empty { display: none; }
+    nav.top .go { height: 40px; }
+  }
   article th { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a7 7 0 0 1 14 0v16"/><path d="M3 21h18"/><path d="M12 13v3"/></svg>Darban</a>
+  <a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg>Darban</a>
   <a class="btn small go" href="/try">Open Darban</a>
 </div></nav>
 <article>{{body}}</article>
+<script>
+for (const t of document.querySelectorAll("article table")) {
+  const heads = [...t.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+  for (const tr of t.querySelectorAll("tbody tr")) [...tr.children].forEach((td, i) => heads[i] && td.setAttribute("data-label", heads[i]));
+}
+</script>
 </body>
 </html>

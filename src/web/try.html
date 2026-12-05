@@ -12,7 +12,8 @@
   .logo { display: flex; align-items: center; gap: 10px; font: 500 20px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
   .logo svg { color: var(--accent); }
   nav.top .links { margin-left: auto; display: flex; gap: var(--s4); font-size: 14px; }
-  nav.top .links a { color: var(--muted); text-decoration: none; }
+  nav.top .links a { color: var(--muted); text-decoration: none; padding: 12px 4px; }
+  nav.top .links a:hover { color: var(--text); }
   main { padding: var(--s6) 0 var(--s9); }
   .wrap.narrow { max-width: 760px; }
   h1 { font: 500 clamp(34px, 4.4vw, 50px)/1.02 var(--display); letter-spacing: -0.03em; margin: 0 0 var(--s3); }
@@ -43,12 +44,21 @@
   .meaning { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin: var(--s3) 0; }
   .meaning div { border: 1px solid var(--rule); border-radius: var(--r-inner); padding: var(--s3); font-size: 13px; color: var(--muted); }
   .meaning b { display: block; color: var(--text); font: 500 14px var(--sans); margin-bottom: 4px; }
+  @media (max-width: 640px) {
+    .step { padding: var(--s4); }
+    .step .head { flex-wrap: wrap; row-gap: 6px; }
+    .step .head h2 { flex: 1 1 calc(100% - 42px); font-size: 20px; }
+    .step .head .chip { margin-left: 42px; }
+    .actions .btn { flex: 1 1 100%; justify-content: center; }
+    input[type=text], input.amt { flex: 1 1 0; }
+    #payee, #wto { flex-basis: 100%; }
+  }
   @media (max-width: 640px) { .kv { grid-template-columns: 1fr; } .kv dt { border-bottom: 0; padding-bottom: 0; } .kv dd { text-align: left; padding-top: 2px; } .meaning { grid-template-columns: 1fr; } nav.top .links a.hide-sm { display: none; } }
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a7 7 0 0 1 14 0v16"/><path d="M3 21h18"/><path d="M12 13v3"/></svg>Darban</a>
+  <a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg>Darban</a>
   <div class="links"><a href="/guide">Guide</a><a class="hide-sm" href="/">How it works</a></div>
 </div></nav>
 <main><div class="wrap narrow">

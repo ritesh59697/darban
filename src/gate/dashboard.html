@@ -18,6 +18,16 @@
   nav.top .links a:hover { color: var(--text); }
   nav.top .right { display: flex; gap: var(--s2); align-items: center; }
   @media (max-width: 860px) { nav.top .links { display: none; } nav.top .right { margin-left: auto; } }
+  .menu { display: none; position: relative; }
+  .menu summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: var(--r-pill); cursor: pointer; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu[open] summary { background: var(--sunk); }
+  .menu .sheet { position: absolute; right: 0; top: 52px; width: min(260px, calc(100vw - 2 * var(--gutter))); padding: 6px; display: grid; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-panel); box-shadow: var(--shadow-float); }
+  .menu .sheet a { padding: 12px 14px; border-radius: var(--r-inner); text-decoration: none; font-size: 15px; }
+  .menu .sheet a:hover { background: var(--sunk); }
+  .menu .sheet hr { border: 0; border-top: 1px solid var(--rule); margin: 6px 0; }
+  @media (max-width: 860px) { .menu { display: block; } }
+  @media (max-width: 520px) { nav.top .right .gh { display: none; } }
 
   /* hero */
   .hero { padding: var(--s7) 0 var(--s7); }
@@ -101,6 +111,26 @@
   .skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--sunk), var(--rule), var(--sunk)); background-size: 200% 100%; animation: sh 1.2s linear infinite; }
   @keyframes sh { to { background-position: -200% 0; } }
   @media (max-width: 640px) { .feed .hide-sm { display: none; } }
+  .feed .more { display: none; }
+  @media (max-width: 640px) {
+    .feed thead { display: none; }
+    .feed table, .feed tbody { display: block; }
+    .feed tr { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--s3); align-items: center; padding: 14px var(--s4); border-bottom: 1px solid var(--rule); }
+    .feed td { padding: 0; border: 0; }
+    .feed td:last-child { grid-column: 1 / -1; overflow-wrap: anywhere; }
+    .feed:not(.all) tbody tr:nth-child(n+9) { display: none; }
+    .feed:not(.all) .more { display: block; width: 100%; height: 48px; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--text); font: 500 14px var(--sans); cursor: pointer; }
+  }
+  @media (max-width: 640px) {
+    .ctas .btn { flex: 1 1 100%; justify-content: center; }
+    .band .wrap { gap: var(--s3); }
+    .band .stack { gap: var(--s2) var(--s4); font-size: 16px; }
+    .band .live { margin-left: 0; width: 100%; }
+    .sub { font-size: 17px; margin-bottom: var(--s6); }
+    .out { min-height: 0; padding: var(--s4); }
+    #faq summary { font-size: 18px; }
+    .terms .v { font-size: 19px; }
+  }
 
   .terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: var(--s5); }
   .terms > div { padding: var(--s4) var(--s5) var(--s4) 0; border-top: 1px solid var(--rule); }
@@ -108,12 +138,12 @@
   .terms .v.mono { font: 500 14px/1.5 var(--mono); }
   @media (max-width: 860px) { .terms { grid-template-columns: 1fr 1fr; } }
 
-  details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
-  details:first-of-type { border-top: 1px solid var(--text); }
-  summary { cursor: pointer; font: 500 20px/1.3 var(--display); letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: var(--s4); }
-  summary::after { content: "+"; font-family: var(--mono); color: var(--accent); }
-  details[open] summary::after { content: "–"; }
-  details p { color: var(--muted); margin: var(--s3) 0 0; max-width: 70ch; }
+  #faq details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
+  #faq details:first-of-type { border-top: 1px solid var(--text); }
+  #faq summary { cursor: pointer; font: 500 20px/1.3 var(--display); letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: var(--s4); }
+  #faq summary::after { content: "+"; font-family: var(--mono); color: var(--accent); }
+  #faq details[open] summary::after { content: "–"; }
+  #faq details p { color: var(--muted); margin: var(--s3) 0 0; max-width: 70ch; }
   footer { margin-top: var(--s9); padding: var(--s6) 0; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: space-between; }
 </style>
@@ -131,7 +161,10 @@
   <a class="logo" href="#"><svg width="22" height="22"><use href="#i-door"/></svg>Darban</a>
   <div class="links"><a href="#how">How it works</a><a href="#door">Try the door</a><a href="#proof">Live activity</a><a href="#faq">FAQ</a><a href="/try">Try it yourself</a><a href="/guide">Guide</a></div>
   <div class="right">
-    <a class="btn ghost small" href="https://github.com/ritesh59697/darban" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-gh"/></svg>GitHub</a>
+    <a class="btn ghost small gh" href="https://github.com/ritesh59697/darban" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-gh"/></svg>GitHub</a>
+    <details class="menu"><summary aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></summary>
+      <div class="sheet"><a href="#how">How it works</a><a href="#door">Try the door</a><a href="#proof">Live activity</a><a href="#faq">FAQ</a><hr><a href="/try">Try it yourself</a><a href="/guide">Guide</a><a href="https://github.com/ritesh59697/darban" target="_blank" rel="noopener">GitHub</a></div>
+    </details>
   </div>
 </div></nav>
 
@@ -249,6 +282,7 @@
 <footer><div class="wrap"><span>Darban · built for Celo Agents Open for Business, Dec 2026</span><a href="https://github.com/ritesh59697/darban" target="_blank" rel="noopener">github.com/ritesh59697/darban</a></div></footer>
 
 <script>
+document.querySelectorAll(".menu a").forEach((a) => a.addEventListener("click", () => a.closest("details").removeAttribute("open")));
 const PER = Number("{{perHumanDaily}}"), PRICE = "{{priceUsd}}", ASSET = "{{asset}}", EXPLORER = "{{explorer}}";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const short = (a) => a ? a.slice(0, 6) + "…" + a.slice(-4) : "—";
@@ -293,7 +327,7 @@ async function feed() {
   try {
     const rows = await (await fetch("/api/ledger")).json();
     el.innerHTML = rows.length
-      ? `<table><thead><tr><th class="label">When</th><th class="label">Outcome</th><th class="label">Detail</th></tr></thead><tbody>${rows.slice(0, 30).map((r) => `<tr><td class="when">${esc(new Date(r.at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }))}</td><td>${KIND[r.kind] || esc(r.kind)}</td><td>${detail(r)}</td></tr>`).join("")}</tbody></table>`
+      ? `<table><thead><tr><th class="label">When</th><th class="label">Outcome</th><th class="label">Detail</th></tr></thead><tbody>${rows.slice(0, 30).map((r) => `<tr><td class="when">${esc(new Date(r.at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }))}</td><td>${KIND[r.kind] || esc(r.kind)}</td><td>${detail(r)}</td></tr>`).join("")}</tbody></table>${rows.length > 8 ? `<button class="more" type="button" onclick="this.closest('.feed').classList.add('all')">Show all ${rows.slice(0, 30).length}</button>` : ""}`
       : `<div class="state"><b>No knocks yet</b>The first request the Gate answers shows up here.</div>`;
   } catch {
     el.innerHTML = `<div class="state"><b>Can't reach the Gate right now</b>The feed retries every 15 seconds.</div>`;
